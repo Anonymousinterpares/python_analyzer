@@ -1,0 +1,7 @@
+[
+    {
+        "rule_id": "CM001",
+        "line": 4,
+        "message_contains": "if/elif chain without final 'else'"
+    }
+]

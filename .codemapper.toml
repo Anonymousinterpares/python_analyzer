@@ -1,0 +1,34 @@
+[codemapper]
+phases = ["parse", "analyze", "diagram"]
+exclude = [
+    "tests/**",
+    "migrations/**",
+    "**/*_pb2.py",
+    "vendor/**"
+]
+
+[codemapper.analysis]
+enabled_rules = ["CM*"]
+disabled_rules = []
+max_severity_for_exit_code = "high"
+
+[codemapper.diagrams]
+format = "mermaid"
+max_nodes = 200
+group_by = "module"
+exclude_external = true
+
+[codemapper.runtime]
+mode = "targeted"
+overhead_budget = "5%"
+event_buffer_size = 50000
+output = "codemapper_runtime.jsonl"
+
+[codemapper.llm]
+provider = "anthropic"
+model = "claude-sonnet-4-20250514"
+max_iterations = 4
+sandbox = "docker"
+test_framework = "pytest"
+mock_library = "unittest.mock"
+max_cost_per_run = "5.00"
