@@ -1,5 +1,6 @@
 import sqlite3
 import hashlib
+import json
 from pathlib import Path
 from datetime import datetime
 
@@ -16,7 +17,8 @@ class AnalysisCache:
     """Manages SQLite storage of ParseResults."""
     def __init__(self, db_path: Path):
         self.db_path = db_path
-        self.db = sqlite3.connect(str(db_path))
+        # Increase timeout to 30s to handle concurrent schema initialization/writes
+        self.db = sqlite3.connect(str(db_path), timeout=30.0)
         self.db.execute("PRAGMA journal_mode=WAL")
         self.db.execute("PRAGMA synchronous=NORMAL")
         self._init_schema()
@@ -68,6 +70,20 @@ class AnalysisCache:
         except Exception as e:
             logger.error(f"Failed to store cache for {result.file_path}: {e}")
 
+    def get_all_cached_edges(self) -> list[tuple[Path, str]]:
+        """Retrieves all cached edges_json for building the global import graph."""
+        try:
+            return [
+                (Path(row[0]), row[1]) 
+                for row in self.db.execute("SELECT file_path, edges_json FROM file_analysis").fetchall()
+            ]
+        except Exception as e:
+            logger.warning(f"Failed to retrieve cached edges: {e}")
+            return []
+    
+    def close(self) -> None:
+        self.db.close()
+
 class TransitiveCacheInvalidator:
     """Invalidates cached analysis results transitively through the import graph."""
     
@@ -76,6 +92,22 @@ class TransitiveCacheInvalidator:
         self.path_resolver = path_resolver
         self.imports = rx.PyDiGraph()  
         self.node_map: dict[str, int] = {}
+
+    def load_from_cache(self) -> None:
+        """Loads all cached import relationships to build the invalidation graph."""
+        cached_data = self.cache.get_all_cached_edges()
+        for file_path, edges_json in cached_data:
+            module_name = self.path_resolver.get_module_name(file_path)
+            src_idx = self._get_or_add_node(module_name)
+            
+            try:
+                edge_dicts = json.loads(edges_json)
+                for d in edge_dicts:
+                    if d.get("edge_type") == EdgeType.IMPORTS.value:
+                        dst_idx = self._get_or_add_node(d["target"])
+                        self.imports.add_edge(src_idx, dst_idx, None)
+            except Exception as e:
+                logger.warning(f"Failed to load cached imports for {file_path}: {e}")
 
     def build_import_graph(self, parse_results: list[ParseResult]) -> None:
         """Populates the internal rustworkx graph with import relationships."""
@@ -110,7 +142,9 @@ class TransitiveCacheInvalidator:
                 dependents = rx.ancestors(self.imports, idx)
                 for n in dependents:
                     dep_module = self.imports[n]
-                    stale.add(self.path_resolver.get_file_path(dep_module))
+                    dep_path = self.path_resolver.get_file_path(dep_module)
+                    if dep_path:
+                        stale.add(dep_path)
                 
         return stale
 
@@ -120,7 +154,7 @@ class CachingParser(SourceParser):
         self.inner = inner
         self.cache = AnalysisCache(cache_db)
     
-    def parse_file(self, file_path: Path, module_name: str | None = None, source_code: str | None = None) -> ParseResult:
+    def parse_file(self, file_path: Path, module_name: str | None = None, source_code: str | None = None, bypass_cache: bool = False) -> ParseResult:
         if source_code is not None:
             # Skip cache for explicit source_code (usually for testing)
             return self.inner.parse_file(file_path, module_name, source_code=source_code)
@@ -132,9 +166,10 @@ class CachingParser(SourceParser):
             logger.warning(f"Could not hash {file_path}: {e}")
             return self.inner.parse_file(file_path, module_name)
             
-        cached = self.cache.get(file_path, content_hash)
-        if cached:
-            return cached
+        if not bypass_cache:
+            cached = self.cache.get(file_path, content_hash)
+            if cached:
+                return cached
             
         result = self.inner.parse_file(file_path, module_name)
         if not result.parse_errors:

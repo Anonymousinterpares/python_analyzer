@@ -23,7 +23,7 @@ class CM002BareExceptRule(AnalysisRule):
         findings = []
         
         class ExceptVisitor(ast.NodeVisitor):
-            def visit_ExceptHandler(self, node: ast.ExceptHandler):
+            def visit_ExceptHandler(self, node: ast.ExceptHandler) -> None:
                 # 1. Bare except:
                 if node.type is None:
                     findings.append(Finding(

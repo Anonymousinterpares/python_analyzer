@@ -2,7 +2,7 @@ import sys
 import logging
 import threading
 import structlog
-from typing import Any, Callable
+from typing import Any, Callable, cast
 
 _tracing_active = threading.local()
 
@@ -43,4 +43,4 @@ def setup_logging(level: int = logging.INFO) -> None:
     )
 
 def get_logger(name: str) -> structlog.stdlib.BoundLogger:
-    return structlog.get_logger(name)
+    return cast(structlog.stdlib.BoundLogger, structlog.get_logger(name))

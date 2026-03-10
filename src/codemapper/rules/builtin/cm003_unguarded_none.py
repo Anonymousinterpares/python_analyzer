@@ -1,4 +1,5 @@
 import ast
+from typing import Optional, Any, cast
 from codemapper.core.models import Finding, Severity, SymbolType
 from codemapper.rules.engine import AnalysisRule, RuleContext
 
@@ -95,18 +96,21 @@ class CM003UnguardedNoneRule(AnalysisRule):
                 parent_map[child] = parent
                 
         # Find the actual node in this AST (call_node might be from a different parse/copy)
-        actual_node = None
+        actual_node: Optional[ast.Call] = None
+        # Cast to Any for location access to satisfy mypy
+        cn: Any = call_node
         for node in ast.walk(caller_ast):
-            if (isinstance(node, ast.Call) and 
-                node.lineno == call_node.lineno and 
-                node.col_offset == call_node.col_offset):
-                actual_node = node
-                break
+            if isinstance(node, ast.Call):
+                n: Any = node
+                if (getattr(n, 'lineno', -1) == cn.lineno and 
+                    getattr(n, 'col_offset', -1) == cn.col_offset):
+                    actual_node = node
+                    break
         
         if not actual_node:
             return False
             
-        current = actual_node
+        current: ast.AST = actual_node
         while current in parent_map:
             parent = parent_map[current]
             

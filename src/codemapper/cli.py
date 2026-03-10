@@ -1,5 +1,9 @@
 import argparse
 import sys
+import runpy
+import json
+import asyncio
+import os
 from pathlib import Path
 
 from codemapper.core.logger import setup_logging, get_logger
@@ -7,6 +11,8 @@ from codemapper.config.settings import Config, CodeMapperConfigError
 from codemapper.core.engine import CodeMapperEngine
 from codemapper.reporters.html import generate_html_report
 from codemapper.reporters.mermaid import MermaidGenerator
+from codemapper.runtime.hook import install_hook, get_events
+from codemapper.llm.agent import UnifiedLLMClient, LogicChainExtractor, ContextBundleGenerator, TestGenerationAgent
 
 logger = get_logger("codemapper.cli")
 
@@ -110,19 +116,139 @@ def handle_scan(args: argparse.Namespace) -> int:
     return 0
 
 def handle_diagram(args: argparse.Namespace) -> int:
-    logger.info("Diagram command is not fully implemented yet.")
+    target_path = Path(args.target).resolve()
+    out_path = Path(args.out).resolve()
+    
+    # Diagram only requires the engine to run its core scan and resolve phases.
+    logger.info("Generating architectural diagrams...", target=str(target_path))
+    engine = CodeMapperEngine(target_path)
+    report = engine.run()
+    
+    mermaid_gen = MermaidGenerator(report)
+    out_path.mkdir(parents=True, exist_ok=True)
+    
+    if args.type in ("class", "all"):
+        class_mmd = mermaid_gen.generate_class_diagram()
+        (out_path / "classes.mermaid").write_text(class_mmd, encoding="utf-8")
+        logger.info(f"Exported class diagram to {out_path / 'classes.mermaid'}")
+        
+    if args.type in ("call", "all"):
+        call_mmd = mermaid_gen.generate_call_diagram()
+        (out_path / "calls.mermaid").write_text(call_mmd, encoding="utf-8")
+        logger.info(f"Exported call flowchart to {out_path / 'calls.mermaid'}")
+        
     return 0
 
 def handle_observe(args: argparse.Namespace) -> int:
-    logger.info("Observe command is not fully implemented yet.")
+    app_path = Path(args.app_path).resolve()
+    if not app_path.exists():
+        logger.error(f"Application path does not exist: {app_path}")
+        return 1
+    
+    # Identify instrumentation targets by doing a quick scan.
+    project_root = app_path.parent
+    logger.info("Scanning project for instrumentation targets...", project=str(project_root))
+    engine = CodeMapperEngine(project_root)
+    report = engine.run()
+    
+    targets = set(report.symbols.keys())
+    logger.info(f"Instrumenting {len(targets)} symbols...")
+    
+    install_hook(targets)
+    
+    logger.info(f"Executing application: {app_path}")
+    try:
+        # We use runpy to stay in the same process for instrumentation to work easily
+        runpy.run_path(str(app_path), run_name="__main__")
+    except SystemExit as e:
+        logger.info(f"Application exited with code: {e.code}")
+    except KeyboardInterrupt:
+        logger.warning("Observation interrupted by user")
+    except Exception as e:
+        logger.error(f"Application crashed during observation: {e}")
+    finally:
+        events = get_events()
+        output_path = Path(args.output).resolve()
+        with open(output_path, "w", encoding="utf-8") as f:
+            for event in events:
+                f.write(json.dumps(event) + "\n")
+        logger.info(f"Observation complete. Recorded {len(events)} events to {output_path}")
+            
+    return 0
+
+async def _async_handle_test_gen(args: argparse.Namespace) -> int:
+    target_path = Path(args.target).resolve()
+    if not target_path.exists():
+        logger.error(f"Target path does not exist: {target_path}")
+        return 1
+    
+    project_root = target_path if target_path.is_dir() else target_path.parent
+    
+    # 1. Run engine to get context
+    logger.info("Gathering context for test generation...", target=str(target_path))
+    engine = CodeMapperEngine(project_root)
+    report = engine.run()
+    
+    if not report.graph:
+        logger.error("No graph data available. Test generation requires a valid call graph.")
+        return 1
+
+    # 2. Extract logic chains
+    extractor = LogicChainExtractor(report.graph, report.symbols)
+    chains = extractor.extract_chains()
+    
+    if not chains:
+        logger.warning("No logic chains found for test generation.")
+        return 0
+        
+    # Filter chains if target is a file
+    if target_path.is_file():
+        chains = [
+            c for c in chains 
+            if any(report.symbols.get(n) and report.symbols[n].file_path.resolve() == target_path for n in c.nodes)
+        ]
+
+    if not chains:
+        logger.warning(f"No logic chains found for target file: {target_path}")
+        return 0
+
+    # 3. Setup LLM Client
+    provider = os.getenv("CODEMAPPER_LLM_PROVIDER", "openai")
+    model = args.model or os.getenv("CODEMAPPER_LLM_MODEL", "gpt-4")
+    client = UnifiedLLMClient(provider=provider, model=model)
+    
+    bundle_gen = ContextBundleGenerator(report.symbols, report.findings)
+    agent = TestGenerationAgent(client, project_root)
+    
+    # 4. Generate tests for top chains
+    max_chains = 3
+    logger.info(f"Generating tests for up to {max_chains} logic chains...")
+    for chain in chains[:max_chains]:
+        bundle = bundle_gen.generate(chain)
+        logger.info(f"Generating tests for chain: {chain.name} targeting {chain.target_node}...")
+        try:
+            test_code = await agent.generate_tests(chain, bundle)
+            
+            out_file = project_root / f"test_gen_{chain.name}.py"
+            out_file.write_text(test_code, encoding="utf-8")
+            logger.info(f"Generated and saved test file: {out_file}")
+        except Exception as e:
+            logger.error(f"Failed to generate tests for {chain.name}: {e}")
+        
     return 0
 
 def handle_test_gen(args: argparse.Namespace) -> int:
-    logger.info("Generate-tests command is not fully implemented yet.")
-    return 0
+    return asyncio.run(_async_handle_test_gen(args))
 
 def handle_report(args: argparse.Namespace) -> int:
-    logger.info("Report command is not fully implemented yet.")
+    data_path = Path(args.data_path).resolve()
+    if not data_path.exists():
+        logger.error(f"Data path does not exist: {data_path}")
+        return 1
+    
+    # If data_path is a directory, assume we want to re-render HTML from it if possible.
+    # For now, we'll just log that this command is for future report management.
+    logger.info(f"Report management for {data_path} is coming soon.")
     return 0
 
 if __name__ == "__main__":

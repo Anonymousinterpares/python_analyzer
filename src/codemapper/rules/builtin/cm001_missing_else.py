@@ -21,6 +21,7 @@ class CM001MissingElseRule(AnalysisRule):
         
     def check(self, context: RuleContext) -> list[Finding]:
         findings = []
+        elif_node_ids: set[int] = set()
         
         # We look for ast.If chains. If an If node has orelse blocks
         # that are purely another ast.If (which represents elif), the
@@ -28,14 +29,14 @@ class CM001MissingElseRule(AnalysisRule):
         # just an ast.If.
         
         class IfVisitor(ast.NodeVisitor):
-            def visit_If(self, node: ast.If):
+            def visit_If(self, node: ast.If) -> None:
                 # Only check root 'if' of an if-elif chain
-                if not getattr(node, "_is_elif", False):
+                if id(node) not in elif_node_ids:
                     current = node
                     depth = 1
                     while current.orelse and len(current.orelse) == 1 and isinstance(current.orelse[0], ast.If):
                         current = current.orelse[0]
-                        current._is_elif = True # Mark it so don't double visit
+                        elif_node_ids.add(id(current))
                         depth += 1
                     
                     # Only trigger if it's an if/elif chain (depth > 1)

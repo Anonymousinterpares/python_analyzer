@@ -16,7 +16,7 @@ class TestResult:
     error: Optional[str] = None
     
     @classmethod
-    def from_pytest_output(cls, result: subprocess.CompletedProcess) -> "TestResult":
+    def from_pytest_output(cls, result: subprocess.CompletedProcess[str]) -> "TestResult":
         # Pytest exits 0 for all passing, 1 for failures
         all_passed = result.returncode == 0
         return cls(all_passed=all_passed, output=result.stdout, error=result.stderr)

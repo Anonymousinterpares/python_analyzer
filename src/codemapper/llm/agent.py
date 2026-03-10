@@ -2,7 +2,7 @@ import json
 import os
 import urllib.request
 import urllib.error
-from typing import Any, Optional, Protocol, TYPE_CHECKING
+from typing import Any, Optional, Protocol, TYPE_CHECKING, cast
 from pydantic import BaseModel
 from pathlib import Path
 
@@ -76,7 +76,7 @@ class UnifiedLLMClient:
         try:
             with urllib.request.urlopen(req, timeout=self.timeout) as response:
                 res = json.loads(response.read().decode())
-                return res["choices"][0]["message"]["content"]
+                return cast(str, res["choices"][0]["message"]["content"])
         except Exception as e:
             logger.error("LLM API call failed", provider=self.provider, error=str(e))
             raise
@@ -93,7 +93,7 @@ class UnifiedLLMClient:
         try:
             with urllib.request.urlopen(req, timeout=self.timeout) as response:
                 res = json.loads(response.read().decode())
-                return res["candidates"][0]["content"]["parts"][0]["text"]
+                return cast(str, res["candidates"][0]["content"]["parts"][0]["text"])
         except Exception as e:
             logger.error("Google LLM API call failed", error=str(e))
             raise
@@ -109,7 +109,7 @@ class UnifiedLLMClient:
         try:
             with urllib.request.urlopen(req, timeout=self.timeout) as response:
                 res = json.loads(response.read().decode())
-                return res["response"]
+                return cast(str, res["response"])
         except Exception as e:
             logger.error("Ollama API call failed", error=str(e))
             raise
@@ -170,7 +170,7 @@ class ContextBundleGenerator:
         return "".join(lines[start:end])
 
     def generate(self, chain: LogicChain) -> dict[str, Any]:
-        bundle = {
+        bundle: dict[str, Any] = {
             "target": chain.target_node,
             "source_code": {},
             "known_issues": []
@@ -191,6 +191,7 @@ class ContextBundleGenerator:
 
 class TestGenerationAgent:
     """Multi-turn LLM generation with sandbox validation and mutation retries."""
+    __test__ = False
     
     SYSTEM_PROMPT = """You are an expert Python SDET. Your job is to write Pytest functions 
 that achieve maximum branch and edge-case coverage on the provided code.

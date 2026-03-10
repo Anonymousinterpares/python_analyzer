@@ -71,8 +71,10 @@ class RuleEngine:
         for ep in importlib.metadata.entry_points(group="codemapper.rules"):
             try:
                 rule_class = ep.load()
-                if isinstance(rule_class, type) and issubclass(rule_class, AnalysisRule):
-                    self._rules.append(rule_class())
+                if isinstance(rule_class, type):
+                    rule_instance = rule_class()
+                    if isinstance(rule_instance, AnalysisRule):
+                        self._rules.append(rule_instance)
             except Exception as e:
                 logger.error("Failed to load plugin rule", entry_point=ep.name, error=str(e))
 
@@ -123,8 +125,9 @@ class RuleEngine:
                         ast_cache[file_path_str] = None
                 
                 # Try to find the specific node in the re-parsed tree
-                if ast_cache[file_path_str]:
-                    actual_ast_node = self._find_node_in_tree(ast_cache[file_path_str], symbol) or actual_ast_node
+                ast_in_cache = ast_cache[file_path_str]
+                if ast_in_cache is not None:
+                    actual_ast_node = self._find_node_in_tree(ast_in_cache, symbol) or actual_ast_node
 
             if isinstance(actual_ast_node, str):
                 # Fallback: if we still have a string, we can't run AST rules on it

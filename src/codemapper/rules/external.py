@@ -55,8 +55,8 @@ class QualityToolRunner:
         except FileNotFoundError:
             logger.warning("Pylint not found in environment, skipping.")
             return []
-        except Exception as e:
-            logger.error("Pylint execution crashed", error=str(e))
+        except Exception:
+            logger.exception("Pylint execution crashed")
             return []
 
     def run_mypy(self) -> list[Finding]:
@@ -101,8 +101,8 @@ class QualityToolRunner:
         except FileNotFoundError:
             logger.warning("MyPy not found in environment, skipping.")
             return []
-        except Exception as e:
-            logger.error("MyPy execution crashed", error=str(e))
+        except Exception:
+            logger.exception("MyPy execution crashed")
             return []
 
     def run_all(self) -> list[Finding]:

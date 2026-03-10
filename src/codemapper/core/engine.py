@@ -3,6 +3,8 @@ import ast
 from pathlib import Path
 from concurrent.futures import ProcessPoolExecutor, as_completed
 
+from typing import Any, Optional, Sequence
+
 from codemapper.core.models import Symbol, ParseError, ParseResult, AnalysisReport, RuleFailure, LLMFailure
 from codemapper.core.graph import GraphBuilder
 from codemapper.core.utils import PathResolver
@@ -34,7 +36,7 @@ class CodeMapperEngine:
         # Setup Caching
         self.cache_dir = cache_dir or self.project_root / ".codemapper_cache"
         self.cache_dir.mkdir(parents=True, exist_ok=True)
-        self._parser = None
+        self._parser: Optional[CachingParser] = None
         
         self.rule_engine = RuleEngine()
         self.rule_engine.discover_rules()
@@ -51,22 +53,24 @@ class CodeMapperEngine:
         return [p for p in all_py if not str(p.resolve()).startswith(str(self.cache_dir.resolve()))]
 
     @staticmethod
-    def _parse_worker(parser_init_args, file_path: Path, module_name: str) -> ParseResult:
+    def _parse_worker(parser_init_args: Sequence[Any], file_path: Path, module_name: str, bypass_cache: bool = False) -> ParseResult:
         # Re-initialize parser in the worker process to avoid pickling SQLite connections
         cache_db_path, = parser_init_args
         parser = CachingParser(PythonASTParser(), cache_db_path)
-        return parser.parse_file(file_path, module_name)
+        return parser.parse_file(file_path, module_name, bypass_cache=bypass_cache)
 
     def run(self, changed_files: set[Path] | None = None) -> AnalysisReport:
         files = self._discover_files()
         logger.info(f"Starting analysis run on {len(files)} files")
         
         # Transitive Invalidation
+        stale_files = set()
         if changed_files:
             invalidator = TransitiveCacheInvalidator(self.parser.cache, self.path_resolver)
-            # Future: Build full graph from DB
-            stale = invalidator.get_stale_files(changed_files)
-            logger.info(f"Transitive invalidation found {len(stale)} stale files")
+            invalidator.load_from_cache()
+            stale_files = invalidator.get_stale_files(changed_files)
+            logger.info(f"Transitive invalidation found {len(stale_files)} stale files")
+            files = list(set(files) | stale_files)
 
         # Phase 1: Parallel Parsing
         parse_results: list[ParseResult] = []
@@ -75,7 +79,13 @@ class CodeMapperEngine:
         if self.max_workers > 1 and len(files) > 1:
             with ProcessPoolExecutor(max_workers=self.max_workers) as executor:
                 future_to_file = {
-                    executor.submit(self._parse_worker, parser_args, f, self.path_resolver.get_module_name(f)): f 
+                    executor.submit(
+                        self._parse_worker, 
+                        parser_args, 
+                        f, 
+                        self.path_resolver.get_module_name(f),
+                        bypass_cache=(f in stale_files)
+                    ): f 
                     for f in files
                 }
                 for future in as_completed(future_to_file):
@@ -95,7 +105,11 @@ class CodeMapperEngine:
             # Sequential fallback for small sets or single core
             for f in files:
                 try:
-                    parse_results.append(self.parser.parse_file(f, self.path_resolver.get_module_name(f)))
+                    parse_results.append(self.parser.parse_file(
+                        f, 
+                        self.path_resolver.get_module_name(f),
+                        bypass_cache=(f in stale_files)
+                    ))
                 except Exception as e:
                     logger.error(f"Parse error for {f}: {e}")
                     parse_results.append(ParseResult(
@@ -128,12 +142,8 @@ class CodeMapperEngine:
                 total_raw_edges += 1
                 # Attempt to resolve the target using the captured AST node
                 resolved_target = None
-                if edge.ast_node and isinstance(edge.ast_node, (ast.Call, str)):
-                    # If it's a string (from cache dump), we might need to re-parse or handle it
-                    # For now, NameResolver.resolve_call expects a node.
-                    # We'll skip resolution for cached nodes for now unless we re-parse.
-                    if isinstance(edge.ast_node, ast.Call):
-                        resolved_target = resolver.resolve_call(edge.ast_node, edge.source)
+                if edge.ast_node and isinstance(edge.ast_node, ast.Call):
+                    resolved_target = resolver.resolve_call(edge.ast_node, edge.source)
 
                 if resolved_target:
                     graph_builder.add_edge(edge.source, resolved_target, edge.edge_type)
@@ -159,7 +169,7 @@ class CodeMapperEngine:
         
         # Collect Failures
         parse_failures = [err for res in parse_results for err in res.parse_errors]
-        llm_failures = []
+        llm_failures: list[LLMFailure] = []
 
         # Phase 4: Report Assembly & Diagram Generation
         report = AnalysisReport(

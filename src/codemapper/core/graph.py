@@ -5,7 +5,7 @@ from codemapper.core.models import EdgeType
 
 class CodeGraph:
     """Read-only graph facade — Output of Phase 2."""
-    def __init__(self, graph: rx.PyDiGraph, node_map: dict[str, int]):  # type: ignore
+    def __init__(self, graph: rx.PyDiGraph, node_map: dict[str, int]):
         self._graph = graph
         self._node_map = node_map
 
@@ -16,10 +16,14 @@ class CodeGraph:
         idx = self._node_map[node]
         # Predecessors via Call edges
         callers = []
-        for parent_idx in self._graph.predecessor_indices(idx):
-            edge_data = self._graph.get_edge_data(parent_idx, idx)
-            if edge_data and isinstance(edge_data, dict) and edge_data.get("type") == EdgeType.CALLS:
-                callers.append(self._graph[parent_idx])
+        # Use a set of indices to avoid processing the same parent multiple times
+        # predecessor_indices in rustworkx can return the same parent multiple times for multi-edges
+        for parent_idx in set(self._graph.predecessor_indices(idx)):
+            edges = self._graph.get_all_edge_data(parent_idx, idx)
+            for edge_data in edges:
+                if isinstance(edge_data, dict) and edge_data.get("type") == EdgeType.CALLS:
+                    callers.append(self._graph[parent_idx])
+                    break # Already found a CALLS edge from this parent
                 
         return frozenset(callers)
 
@@ -56,25 +60,22 @@ class CodeGraph:
 
     def get_all_edges(self) -> list[tuple[str, str, EdgeType]]:
         """Safely extracts all edges with resolved string identifiers."""
-        import rustworkx as rx # Re-import safely in case it's missed
         result = []
-        for src, src_idx in self._node_map.items():
-            # Avoid duplicate edges by checking successors
-            for dst_idx in self._graph.successor_indices(src_idx):
-                dst = self._graph[dst_idx]
-                try:
-                    edges = self._graph.get_all_edge_data(src_idx, dst_idx)
-                    for data in edges:
-                        if isinstance(data, dict) and "type" in data:
-                            result.append((src, dst, data["type"]))
-                except rx.NoEdgeBetweenNodes:
-                    pass
+        for edge_idx in self._graph.edge_indices():
+            src_idx, dst_idx = self._graph.get_edge_endpoints_by_index(edge_idx)
+            data = self._graph.get_edge_data_by_index(edge_idx)
+            
+            src = self._graph[src_idx]
+            dst = self._graph[dst_idx]
+            
+            if isinstance(data, dict) and "type" in data:
+                result.append((src, dst, data["type"]))
         return result
 
 class GraphBuilder:
     """Phase 2 — mutable DURING construction, then finalized into CodeGraph."""
-    def __init__(self):
-        self._graph = rx.PyDiGraph() # type: ignore
+    def __init__(self) -> None:
+        self._graph = rx.PyDiGraph()
         self._node_map: dict[str, int] = {}
         self._finalized = False
         

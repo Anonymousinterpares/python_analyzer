@@ -3,33 +3,37 @@ import sys
 import types
 import importlib.abc
 import importlib.machinery
-from typing import Any
+from typing import Callable, TypeVar, ParamSpec, cast, Sequence
 
 from codemapper.core.logger import get_logger
+from codemapper.runtime.queue import EventQueue
 
 logger = get_logger("codemapper.runtime.hook")
 
-# Global buffer for runtime events
-_RUNTIME_EVENTS = []
+# Global queue for runtime events
+_EVENT_QUEUE = EventQueue()
 
-def _codemapper_trace(name):
+P = ParamSpec("P")
+R = TypeVar("R")
+
+def _codemapper_trace(name: str) -> Callable[[Callable[P, R]], Callable[P, R]]:
     """
     Tracing decorator injected at runtime.
     Records entry, exit, and arguments (if we wanted to extend it).
     """
-    def decorator(func):
-        def wrapper(*args, **kwargs):
-            event = {
+    def decorator(func: Callable[P, R]) -> Callable[P, R]:
+        def wrapper(*args: P.args, **kwargs: P.kwargs) -> R:
+            event: dict[str, str | None] = {
                 "event": "call",
                 "name": name,
-                "module": func.__module__
+                "module": getattr(func, "__module__", None)
             }
-            _RUNTIME_EVENTS.append(event)
+            _EVENT_QUEUE.push(event)
             try:
                 result = func(*args, **kwargs)
                 return result
             except Exception as e:
-                _RUNTIME_EVENTS.append({
+                _EVENT_QUEUE.push({
                     "event": "exception",
                     "name": name,
                     "type": type(e).__name__,
@@ -46,10 +50,32 @@ class InstrumentingTransformer(ast.NodeTransformer):
     def __init__(self, module_name: str, targets: set[str]):
         self.module_name = module_name
         self.targets = targets
+        self.instrumented = False
+
+    def visit_Module(self, node: ast.Module) -> ast.Module:
+        self.generic_visit(node)
+        if self.instrumented:
+            import_stmt = ast.ImportFrom(
+                module='codemapper.runtime.hook',
+                names=[ast.alias(name='_codemapper_trace', asname=None)],
+                level=0
+            )
+            ast.copy_location(import_stmt, node.body[0] if node.body else node)
+            node.body.insert(0, import_stmt)
+        return node
 
     def visit_FunctionDef(self, node: ast.FunctionDef) -> ast.FunctionDef:
+        self._inject_trace(node)
+        self.generic_visit(node)
+        return node
+
+    def visit_AsyncFunctionDef(self, node: ast.AsyncFunctionDef) -> ast.AsyncFunctionDef:
+        self._inject_trace(node)
+        self.generic_visit(node)
+        return node
+
+    def _inject_trace(self, node: ast.FunctionDef | ast.AsyncFunctionDef) -> None:
         qualified_name = f"{self.module_name}.{node.name}"
-        
         if qualified_name in self.targets:
             # Inject `@_codemapper_trace("qualified.name")`
             trace_call = ast.Call(
@@ -58,13 +84,7 @@ class InstrumentingTransformer(ast.NodeTransformer):
                 keywords=[]
             )
             node.decorator_list.insert(0, trace_call)
-            
-        self.generic_visit(node)
-        return node
-
-    def visit_AsyncFunctionDef(self, node: ast.AsyncFunctionDef) -> ast.AsyncFunctionDef:
-        self.visit_FunctionDef(node)  # type: ignore
-        return node
+            self.instrumented = True
 
 class InstrumentingLoader(importlib.abc.SourceLoader):
     def __init__(self, fullname: str, path: str, targets: set[str]):
@@ -79,20 +99,18 @@ class InstrumentingLoader(importlib.abc.SourceLoader):
         with open(path, "rb") as file:
             return file.read()
             
-    def source_to_code(self, data: bytes, path: str, *, _optimize: int = -1) -> types.CodeType:
-        source = data.decode("utf-8")
-        tree = ast.parse(source, filename=path)
-        
-        # We don't inject the full decorator here anymore, 
-        # but we need to ensure the module has access to _codemapper_trace.
-        # We can inject it into the module's globals later or during loading.
-        # For now, we'll inject a reference to the global one.
+    def get_code(self, fullname: str) -> types.CodeType | None:
+        source = self.get_source(fullname)
+        if source is None:
+            return None
+            
+        tree = ast.parse(source, filename=self.get_filename(fullname))
         
         transformer = InstrumentingTransformer(module_name=self.fullname, targets=self.targets)
         modified_tree = transformer.visit(tree)
         ast.fix_missing_locations(modified_tree)
         
-        return compile(modified_tree, path, "exec", optimize=_optimize)
+        return compile(modified_tree, self.get_filename(fullname), "exec")
 
 class InstrumentingImportHook(importlib.abc.MetaPathFinder):
     """
@@ -103,7 +121,7 @@ class InstrumentingImportHook(importlib.abc.MetaPathFinder):
         self.targets = targets
         self._target_modules: set[str] = {t.rsplit('.', 1)[0] for t in targets}
     
-    def find_spec(self, fullname: str, path: Any, target: Any = None) -> importlib.machinery.ModuleSpec | None:
+    def find_spec(self, fullname: str, path: Sequence[str] | None, target: types.ModuleType | None = None) -> importlib.machinery.ModuleSpec | None:
         if fullname not in self._target_modules:
             return None
             
@@ -115,19 +133,13 @@ class InstrumentingImportHook(importlib.abc.MetaPathFinder):
                     return spec
         return None
 
-def install_hook(targets: set[str]):
+def install_hook(targets: set[str]) -> InstrumentingImportHook:
     hook = InstrumentingImportHook(targets)
     sys.meta_path.insert(0, hook)
-    
-    # Also need to make _codemapper_trace available globally 
-    # so the instrumented modules can find it.
-    import builtins
-    setattr(builtins, "_codemapper_trace", _codemapper_trace)
     return hook
 
-def get_events():
-    return _RUNTIME_EVENTS
+def get_events() -> list[dict[str, str | None]]:
+    return _EVENT_QUEUE.pop_all()
 
-def clear_events():
-    global _RUNTIME_EVENTS
-    _RUNTIME_EVENTS = []
+def clear_events() -> None:
+    _EVENT_QUEUE.pop_all()

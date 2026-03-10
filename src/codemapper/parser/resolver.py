@@ -3,6 +3,9 @@ import builtins
 import importlib.util
 from typing import Any
 from codemapper.core.models import Symbol, SymbolType, ParseResult, EdgeType
+from codemapper.core.logger import get_logger
+
+logger = get_logger(__name__)
 
 HAS_ASTROID = importlib.util.find_spec("astroid") is not None
 
@@ -137,8 +140,11 @@ class NameResolver:
                 return candidate
         return None
 
-    def _resolve_method_on_class(self, class_qname: str, method_name: str) -> str | None:
+    def _resolve_method_on_class(self, class_qname: str, method_name: str, depth: int = 0) -> str | None:
         """Look up method in class or its MRO."""
+        if depth > 20: # Prevent infinite recursion
+            return None
+            
         direct = f"{class_qname}.{method_name}"
         if direct in self.symbols:
             return direct
@@ -151,7 +157,7 @@ class NameResolver:
                 module_name = self._get_module_for_scope(class_qname)
                 resolved_base = self._resolve_bare_name(base, module_name)
                 if resolved_base:
-                    inherited = self._resolve_method_on_class(resolved_base, method_name)
+                    inherited = self._resolve_method_on_class(resolved_base, method_name, depth + 1)
                     if inherited:
                         return inherited
         return None
@@ -165,7 +171,7 @@ class NameResolver:
         if not module_sym:
             return None
 
-        import astroid
+        import astroid # type: ignore
         # Load the module into astroid
         mod = astroid.MANAGER.ast_from_file(str(module_sym.file_path))
         
@@ -175,39 +181,46 @@ class NameResolver:
             return None
             
         # Perform inference
-        for inferred in target_node.infer():
-            if inferred is astroid.Uninferable:
-                continue
+        try:
+            inference_gen = target_node.infer()
+            for inferred in inference_gen:
+                if inferred is astroid.Uninferable:
+                    continue
 
-            qname = None
+                qname = None
 
-            if hasattr(inferred, "qname"):
-                qname = inferred.qname()
-            
-            if not qname and hasattr(inferred, "pytype"):
-                qname = inferred.pytype()
+                if hasattr(inferred, "qname"):
+                    qname = inferred.qname()
+                
+                if not qname and hasattr(inferred, "pytype"):
+                    qname = inferred.pytype()
 
-            if qname:
-                normalized = self._normalize_astroid_qname(qname)
-                
-                # If it's a class but we are an attribute, maybe it's a method on that class?
-                if isinstance(inferred, astroid.nodes.ClassDef):
-                    method_candidate = f"{normalized}.{attr_node.attr}"
-                    if method_candidate in self.symbols:
-                        return method_candidate
-                
-                if normalized in self.symbols:
-                    return normalized
-                
-                # Try to find best match in symbols
-                for sym_qname in self.symbols:
-                    if normalized == sym_qname or normalized.endswith("." + sym_qname) or sym_qname.endswith("." + normalized):
-                        return sym_qname
-                
-                # Special case for methods: if it returns class.method
-                # astroid qname for methods is often 'module.Class.method'
-                if normalized:
-                    return normalized
+                if qname:
+                    normalized = self._normalize_astroid_qname(qname)
+                    
+                    # If it's a class but we are an attribute, maybe it's a method on that class?
+                    if isinstance(inferred, astroid.nodes.ClassDef):
+                        method_candidate = f"{normalized}.{attr_node.attr}"
+                        if method_candidate in self.symbols:
+                            return method_candidate
+                    
+                    if normalized in self.symbols:
+                        return normalized
+                    
+                    # Try to find best match in symbols
+                    for sym_qname in self.symbols:
+                        if normalized == sym_qname or normalized.endswith("." + sym_qname) or sym_qname.endswith("." + normalized):
+                            return sym_qname
+                    
+                    # Special case for methods: if it returns class.method
+                    # astroid qname for methods is often 'module.Class.method'
+                    if normalized:
+                        return normalized
+        except (astroid.exceptions.InferenceError, StopIteration):
+            return None
+        except Exception:
+            logger.exception("Unexpected error during astroid inference")
+            return None
         return None
 
     def _normalize_astroid_qname(self, qname: str) -> str:
@@ -231,11 +244,14 @@ class NameResolver:
         """Find an astroid node that matches the standard ast node's location."""
         import astroid
         
+        # Cast to Any because mypy doesn't know which AST nodes have location info
+        t: Any = target
+
         # We look for nodes with the same line and column
         candidates = []
         for node in root.nodes_of_class(astroid.nodes.NodeNG):
-            if (node.lineno == target.lineno and 
-                node.col_offset == target.col_offset):
+            if (node.lineno == t.lineno and 
+                node.col_offset == t.col_offset):
                 
                 # Check for type match
                 if isinstance(target, ast.Attribute) and isinstance(node, astroid.nodes.Attribute):
@@ -252,10 +268,10 @@ class NameResolver:
             
         # If we have multiple candidates (e.g. nested attributes),
         # we try to match end location if available
-        if hasattr(target, "end_lineno"):
+        if hasattr(t, "end_lineno"):
             for c in candidates:
-                if (c.end_lineno == target.end_lineno and 
-                    c.end_col_offset == target.end_col_offset):
+                if (c.end_lineno == t.end_lineno and 
+                    c.end_col_offset == t.end_col_offset):
                     return c
         
         # Fallback to the last one (usually the outermost in depth-first walk)

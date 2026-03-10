@@ -1,9 +1,9 @@
 import json
-import ast
 from dataclasses import dataclass, field, asdict
 from enum import Enum
 from pathlib import Path
 from typing import Any
+from codemapper.core.utils import serialize_ast_node, deserialize_ast_node
 
 class SymbolType(Enum):
     MODULE = "module"
@@ -67,25 +67,19 @@ class Symbol:
         d = asdict(self)
         d["symbol_type"] = self.symbol_type.value
         d["file_path"] = str(self.file_path)
-        if self.ast_node and isinstance(self.ast_node, ast.AST):
-            d["ast_node"] = ast.dump(self.ast_node)
+        d["ast_node"] = serialize_ast_node(self.ast_node)
         return d
 
     @classmethod
     def from_dict(cls, d: dict[str, Any]) -> "Symbol":
-        d["symbol_type"] = SymbolType(d["symbol_type"])
+        sym_type = SymbolType(d["symbol_type"])
+        d["symbol_type"] = sym_type
         d["file_path"] = Path(d["file_path"])
-        node_dump = d.pop("ast_node", None)
+        node_source = d.pop("ast_node", None)
         # Parameters need to be converted back from dicts if they are dicts
         d["parameters"] = tuple(Parameter(**p) if isinstance(p, dict) else p for p in d.get("parameters", ()))
         sym = cls(**d)
-        if node_dump:
-            try:
-                # We store the dump string. To fully restore we'd need a more complex serializer.
-                # For resolution and rules, having the dump is a fallback or we re-parse.
-                sym.ast_node = node_dump
-            except Exception:
-                pass
+        sym.ast_node = deserialize_ast_node(node_source, is_module=(sym_type == SymbolType.MODULE))
         return sym
 
 @dataclass(frozen=True)
@@ -113,17 +107,15 @@ class RawEdge:
     def to_dict(self) -> dict[str, Any]:
         d = asdict(self)
         d["edge_type"] = self.edge_type.value
-        if self.ast_node and isinstance(self.ast_node, ast.AST):
-            d["ast_node"] = ast.dump(self.ast_node)
+        d["ast_node"] = serialize_ast_node(self.ast_node)
         return d
 
     @classmethod
     def from_dict(cls, d: dict[str, Any]) -> "RawEdge":
         d["edge_type"] = EdgeType(d["edge_type"])
-        node_dump = d.pop("ast_node", None)
+        node_source = d.pop("ast_node", None)
         edge = cls(**d)
-        if node_dump:
-            edge.ast_node = node_dump
+        edge.ast_node = deserialize_ast_node(node_source)
         return edge
 
 @dataclass(frozen=True)
@@ -139,7 +131,7 @@ class ParseResult:
     ast_hash: str
     symbols: tuple[Symbol, ...]
     raw_edges: tuple[RawEdge, ...]
-    parse_errors: tuple[ParseError] = field(default_factory=tuple)
+    parse_errors: tuple[ParseError, ...] = field(default_factory=tuple)
     symbols_json: str = ""
     edges_json: str = ""
 

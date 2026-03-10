@@ -2,9 +2,13 @@ import ast
 from pathlib import Path
 from typing import Protocol, Any
 
+from codemapper.core.logger import get_logger
+
+logger = get_logger(__name__)
+
 try:
-    import astroid
-    from astroid.exceptions import AstroidSyntaxError
+    import astroid # type: ignore
+    from astroid.exceptions import AstroidSyntaxError # type: ignore
     HAS_ASTROID = True
 except ImportError:
     HAS_ASTROID = False
@@ -105,8 +109,13 @@ class SymbolExtractor(ast.NodeVisitor):
         for base in node.bases:
             try:
                 bases.append(ast.unparse(base))
-            except Exception:
-                pass
+            except (ValueError, SyntaxError) as e:
+                logger.warning(
+                    "Failed to unparse base class", 
+                    base=ast.dump(base), 
+                    error=str(e)
+                )
+                bases.append("<UnresolvedBase>")
 
         sym = Symbol(
             name=name,

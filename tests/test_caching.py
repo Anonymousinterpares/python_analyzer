@@ -1,7 +1,9 @@
 from pathlib import Path
 
 from codemapper.parser.adapter import PythonASTParser
-from codemapper.parser.cache import CachingParser
+from codemapper.parser.cache import CachingParser, AnalysisCache, TransitiveCacheInvalidator
+from codemapper.core.utils import PathResolver
+from codemapper.core.models import ParseResult, RawEdge, EdgeType
 
 def test_caching_parser_saves_time(tmp_path: Path):
     """Verifies that CachingParser avoids re-parsing unchanged files."""
@@ -35,3 +37,39 @@ def test_caching_parser_saves_time(tmp_path: Path):
     res3 = caching_parser.parse_file(file_path)
     assert inner.call_count == 2 # Should increase
     assert res3.ast_hash != res1.ast_hash
+
+def test_transitive_cache_invalidator(tmp_path: Path):
+    """Verifies that cache invalidation propagates transitively through imports."""
+    project_root = tmp_path / "project"
+    project_root.mkdir()
+    
+    file_a = project_root / "a.py"
+    file_b = project_root / "b.py"
+    file_c = project_root / "c.py"
+    
+    file_a.touch()
+    file_b.touch()
+    file_c.touch()
+    
+    resolver = PathResolver(project_root)
+    cache = AnalysisCache(tmp_path / "dummy.db")
+    invalidator = TransitiveCacheInvalidator(cache, resolver)
+    
+    res_a = ParseResult(file_a, symbols=(), raw_edges=(
+        RawEdge("a", "b", EdgeType.IMPORTS, str(file_a), 1),
+    ), parse_errors=(), ast_hash="hash_a")
+    res_b = ParseResult(file_b, symbols=(), raw_edges=(
+        RawEdge("b", "c", EdgeType.IMPORTS, str(file_b), 1),
+    ), parse_errors=(), ast_hash="hash_b")
+    res_c = ParseResult(file_c, symbols=(), raw_edges=(), parse_errors=(), ast_hash="hash_c")
+    
+    invalidator.build_import_graph([res_a, res_b, res_c])
+    
+    stale_a = invalidator.get_stale_files({file_a})
+    assert stale_a == {file_a}
+    
+    stale_c = invalidator.get_stale_files({file_c})
+    assert stale_c == {file_a, file_b, file_c}
+    
+    stale_b = invalidator.get_stale_files({file_b})
+    assert stale_b == {file_a, file_b}
