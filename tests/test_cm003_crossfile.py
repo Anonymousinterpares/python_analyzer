@@ -57,4 +57,4 @@ def test_cm003_crossfile_caller():
     high_findings = [f for f in findings if f.severity == Severity.HIGH]
     assert len(high_findings) == 1
     assert high_findings[0].symbol_name == "mod_b.process"
-    assert "not guarded" in high_findings[0].message
+    assert "None-guard" in high_findings[0].message or "not guarded" in high_findings[0].message

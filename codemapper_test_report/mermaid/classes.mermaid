@@ -1,0 +1,334 @@
+classDiagram
+    class src_codemapper_core_graph_CodeGraph {{ 
+        +__init__()
+        +get_callers() FrozenSet[str]
+        +has_edge() bool
+        +node_count() int
+        +edge_count() int
+        +get_all_edges() list[tuple[str, str, EdgeType]]
+    }}
+    click src_codemapper_core_graph_CodeGraph href "#src.codemapper.core.graph.CodeGraph" "Go to CodeGraph"
+    class src_codemapper_core_graph_GraphBuilder {{ 
+        +__init__() None
+        +_get_or_add_node() int
+        +add_edge() None
+        +finalize() CodeGraph
+    }}
+    click src_codemapper_core_graph_GraphBuilder href "#src.codemapper.core.graph.GraphBuilder" "Go to GraphBuilder"
+    class src_codemapper_core_engine_CodeMapperEngine {{ 
+        +__init__()
+        +parser() CachingParser
+        +_discover_files() list[Path]
+        +_parse_worker() ParseResult
+        +run() AnalysisReport
+        +_get_module_name() str
+    }}
+    click src_codemapper_core_engine_CodeMapperEngine href "#src.codemapper.core.engine.CodeMapperEngine" "Go to CodeMapperEngine"
+    class src_codemapper_core_utils_PathResolver {{ 
+        +__init__()
+        +get_module_name() str
+        +get_file_path() Path | None
+    }}
+    click src_codemapper_core_utils_PathResolver href "#src.codemapper.core.utils.PathResolver" "Go to PathResolver"
+    class src_codemapper_config_settings_CodeMapperConfigError {{ 
+    }}
+    click src_codemapper_config_settings_CodeMapperConfigError href "#src.codemapper.config.settings.CodeMapperConfigError" "Go to CodeMapperConfigError"
+    Exception <|-- src_codemapper_config_settings_CodeMapperConfigError
+    class src_codemapper_config_settings_Config {{ 
+        +to_dict() dict[str, Any]
+        +load() 'Config'
+    }}
+    click src_codemapper_config_settings_Config href "#src.codemapper.config.settings.Config" "Go to Config"
+    class src_codemapper_parser_resolver_ResolverCache {{ 
+        +__init__() None
+    }}
+    click src_codemapper_parser_resolver_ResolverCache href "#src.codemapper.parser.resolver.ResolverCache" "Go to ResolverCache"
+    class src_codemapper_parser_resolver_NameResolver {{ 
+        +__init__()
+        +resolve_call() str | None
+        +_resolve_call_inner() str | None
+        +_resolve_bare_name() str | None
+        +_resolve_attribute_call() str | None
+        +_infer_local_type() str | None
+        +_resolve_expression() str | None
+        +_find_containing_class() str | None
+        +_resolve_method_on_class() str | None
+        +_astroid_infer_attribute() str | None
+        +_normalize_astroid_qname() str
+        +_find_astroid_node() Any | None
+        +_get_module_for_scope() str
+    }}
+    click src_codemapper_parser_resolver_NameResolver href "#src.codemapper.parser.resolver.NameResolver" "Go to NameResolver"
+    class src_codemapper_parser_resolver_ImportMapBuilder {{ 
+        +build() dict[str, dict[str, str]]
+        +_resolve_relative_import() str
+    }}
+    click src_codemapper_parser_resolver_ImportMapBuilder href "#src.codemapper.parser.resolver.ImportMapBuilder" "Go to ImportMapBuilder"
+    class tests_test_agent_refinement_MockLLMClient {{ 
+        +__init__()
+        +generate() str
+    }}
+    click tests_test_agent_refinement_MockLLMClient href "#tests.test_agent_refinement.MockLLMClient" "Go to MockLLMClient"
+    class src_codemapper_reporters_mermaid_MermaidGenerator {{ 
+        +__init__()
+        +_sanitize_id() str
+        +generate_class_diagram() str
+        +generate_call_diagram() str
+        +export_all() dict[str, Path]
+    }}
+    click src_codemapper_reporters_mermaid_MermaidGenerator href "#src.codemapper.reporters.mermaid.MermaidGenerator" "Go to MermaidGenerator"
+    class src_codemapper_rules_external_QualityToolRunner {{ 
+        +__init__()
+        +_map_pylint_severity() Severity
+        +run_pylint() list[Finding]
+        +run_mypy() list[Finding]
+        +run_all() list[Finding]
+    }}
+    click src_codemapper_rules_external_QualityToolRunner href "#src.codemapper.rules.external.QualityToolRunner" "Go to QualityToolRunner"
+    class src_codemapper_llm_sandbox_TestResult {{ 
+        +from_pytest_output() 'TestResult'
+    }}
+    click src_codemapper_llm_sandbox_TestResult href "#src.codemapper.llm.sandbox.TestResult" "Go to TestResult"
+    class src_codemapper_runtime_privacy_PrivacySanitizer {{ 
+        +sanitize_args() dict[str, Any]
+        +_safe_repr() str
+    }}
+    click src_codemapper_runtime_privacy_PrivacySanitizer href "#src.codemapper.runtime.privacy.PrivacySanitizer" "Go to PrivacySanitizer"
+    class src_codemapper_runtime_queue_EventQueue {{ 
+        +__init__()
+        +push() None
+        +pop_all() list[dict[str, Any]]
+    }}
+    click src_codemapper_runtime_queue_EventQueue href "#src.codemapper.runtime.queue.EventQueue" "Go to EventQueue"
+    class src_codemapper_core_models_SymbolType {{ 
+    }}
+    click src_codemapper_core_models_SymbolType href "#src.codemapper.core.models.SymbolType" "Go to SymbolType"
+    Enum <|-- src_codemapper_core_models_SymbolType
+    class src_codemapper_core_models_EdgeType {{ 
+    }}
+    click src_codemapper_core_models_EdgeType href "#src.codemapper.core.models.EdgeType" "Go to EdgeType"
+    Enum <|-- src_codemapper_core_models_EdgeType
+    class src_codemapper_core_models_Severity {{ 
+    }}
+    click src_codemapper_core_models_Severity href "#src.codemapper.core.models.Severity" "Go to Severity"
+    Enum <|-- src_codemapper_core_models_Severity
+    class src_codemapper_core_models_Parameter {{ 
+    }}
+    click src_codemapper_core_models_Parameter href "#src.codemapper.core.models.Parameter" "Go to Parameter"
+    class src_codemapper_core_models_Symbol {{ 
+        +to_dict() dict[str, Any]
+        +from_dict() 'Symbol'
+    }}
+    click src_codemapper_core_models_Symbol href "#src.codemapper.core.models.Symbol" "Go to Symbol"
+    class src_codemapper_core_models_Finding {{ 
+    }}
+    click src_codemapper_core_models_Finding href "#src.codemapper.core.models.Finding" "Go to Finding"
+    class src_codemapper_core_models_RawEdge {{ 
+        +to_dict() dict[str, Any]
+        +from_dict() 'RawEdge'
+    }}
+    click src_codemapper_core_models_RawEdge href "#src.codemapper.core.models.RawEdge" "Go to RawEdge"
+    class src_codemapper_core_models_ParseError {{ 
+    }}
+    click src_codemapper_core_models_ParseError href "#src.codemapper.core.models.ParseError" "Go to ParseError"
+    class src_codemapper_core_models_ParseResult {{ 
+        +populate_json() None
+        +from_json() 'ParseResult'
+    }}
+    click src_codemapper_core_models_ParseResult href "#src.codemapper.core.models.ParseResult" "Go to ParseResult"
+    class src_codemapper_core_models_RuleFailure {{ 
+    }}
+    click src_codemapper_core_models_RuleFailure href "#src.codemapper.core.models.RuleFailure" "Go to RuleFailure"
+    class src_codemapper_core_models_LLMFailure {{ 
+    }}
+    click src_codemapper_core_models_LLMFailure href "#src.codemapper.core.models.LLMFailure" "Go to LLMFailure"
+    class src_codemapper_core_models_AnalysisReport {{ 
+        +is_complete() bool
+        +summary_warning() str | None
+    }}
+    click src_codemapper_core_models_AnalysisReport href "#src.codemapper.core.models.AnalysisReport" "Go to AnalysisReport"
+    class tests_test_caching_test_caching_parser_saves_time_MockParser {{ 
+        +__init__()
+        +parse_file()
+    }}
+    click tests_test_caching_test_caching_parser_saves_time_MockParser href "#tests.test_caching.test_caching_parser_saves_time.MockParser" "Go to MockParser"
+    src_codemapper_parser_adapter_PythonASTParser <|-- tests_test_caching_test_caching_parser_saves_time_MockParser
+    class src_codemapper_runtime_hook_InstrumentingTransformer {{ 
+        +__init__()
+        +visit_Module() ast.Module
+        +visit_FunctionDef() ast.FunctionDef
+        +visit_AsyncFunctionDef() ast.AsyncFunctionDef
+        +_inject_trace() None
+    }}
+    click src_codemapper_runtime_hook_InstrumentingTransformer href "#src.codemapper.runtime.hook.InstrumentingTransformer" "Go to InstrumentingTransformer"
+    ast_NodeTransformer <|-- src_codemapper_runtime_hook_InstrumentingTransformer
+    class src_codemapper_runtime_hook_InstrumentingLoader {{ 
+        +__init__()
+        +get_filename() str
+        +get_data() bytes
+        +get_code() types.CodeType | None
+    }}
+    click src_codemapper_runtime_hook_InstrumentingLoader href "#src.codemapper.runtime.hook.InstrumentingLoader" "Go to InstrumentingLoader"
+    importlib_abc_SourceLoader <|-- src_codemapper_runtime_hook_InstrumentingLoader
+    class src_codemapper_runtime_hook_InstrumentingImportHook {{ 
+        +__init__()
+        +find_spec() importlib.machinery.ModuleSpec | None
+    }}
+    click src_codemapper_runtime_hook_InstrumentingImportHook href "#src.codemapper.runtime.hook.InstrumentingImportHook" "Go to InstrumentingImportHook"
+    importlib_abc_MetaPathFinder <|-- src_codemapper_runtime_hook_InstrumentingImportHook
+    class src_codemapper_parser_adapter_SourceParser {{ 
+        +parse_file() ParseResult
+    }}
+    click src_codemapper_parser_adapter_SourceParser href "#src.codemapper.parser.adapter.SourceParser" "Go to SourceParser"
+    Protocol <|-- src_codemapper_parser_adapter_SourceParser
+    class src_codemapper_parser_adapter_PythonASTParser {{ 
+        +parse_file() ParseResult
+    }}
+    click src_codemapper_parser_adapter_PythonASTParser href "#src.codemapper.parser.adapter.PythonASTParser" "Go to PythonASTParser"
+    class src_codemapper_parser_adapter_SymbolExtractor {{ 
+        +__init__()
+        +extract() tuple[list[Symbol], list[RawEdge]]
+        +current_scope() str
+        +visit_ClassDef() None
+        +visit_Call() None
+        +visit_Assign() None
+        +visit_Import() None
+        +visit_ImportFrom() None
+        +visit_FunctionDef() None
+        +visit_AsyncFunctionDef() None
+    }}
+    click src_codemapper_parser_adapter_SymbolExtractor href "#src.codemapper.parser.adapter.SymbolExtractor" "Go to SymbolExtractor"
+    ast_NodeVisitor <|-- src_codemapper_parser_adapter_SymbolExtractor
+    class src_codemapper_parser_cache_AnalysisCache {{ 
+        +__init__()
+        +_init_schema() None
+        +get() ParseResult | None
+        +store() None
+        +get_all_cached_edges() list[tuple[Path, str]]
+        +close() None
+    }}
+    click src_codemapper_parser_cache_AnalysisCache href "#src.codemapper.parser.cache.AnalysisCache" "Go to AnalysisCache"
+    class src_codemapper_parser_cache_TransitiveCacheInvalidator {{ 
+        +__init__()
+        +load_from_cache() None
+        +build_import_graph() None
+        +_get_or_add_node() int
+        +get_stale_files() set[Path]
+    }}
+    click src_codemapper_parser_cache_TransitiveCacheInvalidator href "#src.codemapper.parser.cache.TransitiveCacheInvalidator" "Go to TransitiveCacheInvalidator"
+    class src_codemapper_parser_cache_CachingParser {{ 
+        +__init__()
+        +parse_file() ParseResult
+    }}
+    click src_codemapper_parser_cache_CachingParser href "#src.codemapper.parser.cache.CachingParser" "Go to CachingParser"
+    src_codemapper_parser_adapter_SourceParser <|-- src_codemapper_parser_cache_CachingParser
+    class src_codemapper_rules_builtin_cm003_unguarded_none_CM003UnguardedNoneRule {{ 
+        +rule_id() str
+        +name() str
+        +default_severity() Severity
+        +category() str
+        +check() list[Finding]
+        +_get_call_name() str | None
+        +_is_guarded_in_caller() bool
+        +_can_return_none() bool
+    }}
+    click src_codemapper_rules_builtin_cm003_unguarded_none_CM003UnguardedNoneRule href "#src.codemapper.rules.builtin.cm003_unguarded_none.CM003UnguardedNoneRule" "Go to CM003UnguardedNoneRule"
+    src_codemapper_rules_engine_AnalysisRule <|-- src_codemapper_rules_builtin_cm003_unguarded_none_CM003UnguardedNoneRule
+    class src_codemapper_rules_builtin_cm001_missing_else_CM001MissingElseRule {{ 
+        +rule_id() str
+        +name() str
+        +default_severity() Severity
+        +category() str
+        +check() list[Finding]
+        +visit_If() None
+    }}
+    click src_codemapper_rules_builtin_cm001_missing_else_CM001MissingElseRule href "#src.codemapper.rules.builtin.cm001_missing_else.CM001MissingElseRule" "Go to CM001MissingElseRule"
+    src_codemapper_rules_engine_AnalysisRule <|-- src_codemapper_rules_builtin_cm001_missing_else_CM001MissingElseRule
+    class src_codemapper_rules_builtin_cm001_missing_else_CM001MissingElseRule_check_IfVisitor {{ 
+        +visit_If() None
+    }}
+    click src_codemapper_rules_builtin_cm001_missing_else_CM001MissingElseRule_check_IfVisitor href "#src.codemapper.rules.builtin.cm001_missing_else.CM001MissingElseRule.check.IfVisitor" "Go to IfVisitor"
+    ast_NodeVisitor <|-- src_codemapper_rules_builtin_cm001_missing_else_CM001MissingElseRule_check_IfVisitor
+    class src_codemapper_rules_builtin_cm002_bare_except_CM002BareExceptRule {{ 
+        +rule_id() str
+        +name() str
+        +default_severity() Severity
+        +category() str
+        +check() list[Finding]
+        +visit_ExceptHandler() None
+        +_is_exception_type() bool
+        +_is_swallowing() bool
+    }}
+    click src_codemapper_rules_builtin_cm002_bare_except_CM002BareExceptRule href "#src.codemapper.rules.builtin.cm002_bare_except.CM002BareExceptRule" "Go to CM002BareExceptRule"
+    src_codemapper_rules_engine_AnalysisRule <|-- src_codemapper_rules_builtin_cm002_bare_except_CM002BareExceptRule
+    class src_codemapper_rules_builtin_cm002_bare_except_CM002BareExceptRule_check_ExceptVisitor {{ 
+        +visit_ExceptHandler() None
+        +_is_exception_type() bool
+        +_is_swallowing() bool
+    }}
+    click src_codemapper_rules_builtin_cm002_bare_except_CM002BareExceptRule_check_ExceptVisitor href "#src.codemapper.rules.builtin.cm002_bare_except.CM002BareExceptRule.check.ExceptVisitor" "Go to ExceptVisitor"
+    ast_NodeVisitor <|-- src_codemapper_rules_builtin_cm002_bare_except_CM002BareExceptRule_check_ExceptVisitor
+    class src_codemapper_rules_engine_RuleConfig {{ 
+    }}
+    click src_codemapper_rules_engine_RuleConfig href "#src.codemapper.rules.engine.RuleConfig" "Go to RuleConfig"
+    class src_codemapper_rules_engine_RuleContext {{ 
+    }}
+    click src_codemapper_rules_engine_RuleContext href "#src.codemapper.rules.engine.RuleContext" "Go to RuleContext"
+    class src_codemapper_rules_engine_AnalysisRule {{ 
+        +rule_id() str
+        +name() str
+        +default_severity() Severity
+        +category() str
+        +check() list[Finding]
+    }}
+    click src_codemapper_rules_engine_AnalysisRule href "#src.codemapper.rules.engine.AnalysisRule" "Go to AnalysisRule"
+    Protocol <|-- src_codemapper_rules_engine_AnalysisRule
+    class src_codemapper_rules_engine_RuleEngine {{ 
+        +__init__() None
+        +load_rule() None
+        +discover_rules() None
+        +_is_rule_enabled() bool
+        +execute() tuple[list[Finding], list[RuleFailure]]
+        +_find_node_in_tree() ast.AST | None
+    }}
+    click src_codemapper_rules_engine_RuleEngine href "#src.codemapper.rules.engine.RuleEngine" "Go to RuleEngine"
+    class src_codemapper_llm_agent_LLMClientProtocol {{ 
+        +generate() str
+    }}
+    click src_codemapper_llm_agent_LLMClientProtocol href "#src.codemapper.llm.agent.LLMClientProtocol" "Go to LLMClientProtocol"
+    Protocol <|-- src_codemapper_llm_agent_LLMClientProtocol
+    class src_codemapper_llm_agent_UnifiedLLMClient {{ 
+        +__init__()
+        +_get_default_api_key() Optional[str]
+        +generate() str
+        +_generate_sync() str
+        +_call_openai_compatible() str
+        +_call_google() str
+        +_call_ollama() str
+    }}
+    click src_codemapper_llm_agent_UnifiedLLMClient href "#src.codemapper.llm.agent.UnifiedLLMClient" "Go to UnifiedLLMClient"
+    class src_codemapper_llm_agent_LogicChain {{ 
+    }}
+    click src_codemapper_llm_agent_LogicChain href "#src.codemapper.llm.agent.LogicChain" "Go to LogicChain"
+    BaseModel <|-- src_codemapper_llm_agent_LogicChain
+    class src_codemapper_llm_agent_LogicChainExtractor {{ 
+        +__init__()
+        +extract_chains() list[LogicChain]
+    }}
+    click src_codemapper_llm_agent_LogicChainExtractor href "#src.codemapper.llm.agent.LogicChainExtractor" "Go to LogicChainExtractor"
+    class src_codemapper_llm_agent_ContextBundleGenerator {{ 
+        +__init__()
+        +_read_lines() list[str]
+        +_get_source_range() str
+        +generate() dict[str, Any]
+    }}
+    click src_codemapper_llm_agent_ContextBundleGenerator href "#src.codemapper.llm.agent.ContextBundleGenerator" "Go to ContextBundleGenerator"
+    class src_codemapper_llm_agent_TestGenerationAgent {{ 
+        +__init__()
+        +generate_tests() str
+        +_extract_python_code() str
+        +_validate_in_sandbox() tuple[bool, str]
+        +_build_prompt() str
+        +_build_refinement_prompt() str
+    }}
+    click src_codemapper_llm_agent_TestGenerationAgent href "#src.codemapper.llm.agent.TestGenerationAgent" "Go to TestGenerationAgent"
