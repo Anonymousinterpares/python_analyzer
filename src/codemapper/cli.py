@@ -33,6 +33,7 @@ def main() -> int:
     scan_parser.add_argument("--format", choices=["html", "json", "text"], default="html", help="Report format")
     scan_parser.add_argument("--phases", type=str, help="Comma-separated phases to run (parse,analyze,diagram)")
     scan_parser.add_argument("--verbose", action="store_true", help="Enable verbose logging")
+    scan_parser.add_argument("--gui-mode", action="store_true", help="Enable JSON-formatted logging for GUI integration")
 
     # codemapper diagram
     diag_parser = subparsers.add_parser("diagram", help="Generate architectural diagrams")
@@ -83,36 +84,66 @@ def main() -> int:
 def handle_scan(args: argparse.Namespace) -> int:
     target_path = Path(args.target).resolve()
     out_path = Path(args.out).resolve()
+    gui_mode = getattr(args, "gui_mode", False)
     
+    def gui_log(msg: str, percent: int = 0, type: str = "progress"):
+        if gui_mode:
+            print(json.dumps({"type": type, "message": msg, "percent": percent}), flush=True)
+
+    gui_log("Loading configuration...", 5)
     # 1. Load config
     config_path = target_path / args.config
     try:
         config = Config.load(config_path)
-        logger.info("Loaded configuration", path=str(config_path))
+        if not gui_mode:
+            logger.info("Loaded configuration", path=str(config_path))
     except CodeMapperConfigError as e:
-        logger.warning(f"Config load warning: {e}. Using defaults.")
+        if not gui_mode:
+            logger.warning(f"Config load warning: {e}. Using defaults.")
         config = Config()
         
     # 2. Run Engine
-    logger.info("Starting CodeMapper engine orchestration...", target=str(target_path))
+    gui_log("Starting CodeMapper engine orchestration...", 10)
+    if not gui_mode:
+        logger.info("Starting CodeMapper engine orchestration...", target=str(target_path))
+    
     engine = CodeMapperEngine(target_path, config=config)
+    
+    # We could theoretically inject a progress callback into engine.run() 
+    # but for now we'll just emit some standard points.
     report = engine.run()
     
-    logger.info(
-        "Analysis complete",
-        coverage=f"{report.analysis_coverage:.1%}",
-        resolution_rate=f"{report.resolution_rate:.1%}",
-        findings=len(report.findings)
-    )
+    gui_log("Analysis complete", 90)
+    if not gui_mode:
+        logger.info(
+            "Analysis complete",
+            coverage=f"{report.analysis_coverage:.1%}",
+            resolution_rate=f"{report.resolution_rate:.1%}",
+            findings=len(report.findings)
+        )
         
     # 3. Generate Reports
-    logger.info("Generating artifacts...", out=str(out_path))
-    generate_html_report(report, out_path)
+    gui_log("Generating artifacts...", 95)
+    if not gui_mode:
+        logger.info("Generating artifacts...", out=str(out_path))
+    
+    out_path.mkdir(parents=True, exist_ok=True)
+    
+    if args.format == "json":
+        json_path = out_path / "codemapper_data.json"
+        json_path.write_text(report.to_json(indent=2), encoding="utf-8")
+        if not gui_mode:
+            logger.info(f"JSON report saved to {json_path}")
+    
+    if args.format == "html" or not gui_mode:
+        generate_html_report(report, out_path)
     
     mermaid_gen = MermaidGenerator(report)
     mermaid_gen.export_all(out_path / "mermaid")
     
-    logger.info(f"Reports successfully generated at {out_path}")
+    gui_log("Scan finished successfully", 100, type="complete")
+    if not gui_mode:
+        logger.info(f"Reports successfully generated at {out_path}")
     return 0
 
 def handle_diagram(args: argparse.Namespace) -> int:

@@ -94,6 +94,12 @@ class Finding:
     suggestion: str | None = None
     reference_url: str | None = None
 
+    def to_dict(self) -> dict[str, Any]:
+        d = asdict(self)
+        d["severity"] = self.severity.value
+        d["file_path"] = str(self.file_path)
+        return d
+
 @dataclass
 class RawEdge:
     source: str
@@ -123,6 +129,11 @@ class ParseError:
     file_path: Path
     message: str
     line: int = 0
+
+    def to_dict(self) -> dict[str, Any]:
+        d = asdict(self)
+        d["file_path"] = str(self.file_path)
+        return d
 
 @dataclass
 class ParseResult:
@@ -164,10 +175,16 @@ class RuleFailure:
     rule_id: str
     message: str
 
+    def to_dict(self) -> dict[str, Any]:
+        return asdict(self)
+
 @dataclass(frozen=True)
 class LLMFailure:
     component: str
     message: str
+
+    def to_dict(self) -> dict[str, Any]:
+        return asdict(self)
 
 @dataclass
 class AnalysisReport:
@@ -198,3 +215,21 @@ class AnalysisReport:
         if self.resolution_rate < 0.8:
             parts.append(f"⚠️  Only {self.resolution_rate:.0%} of function calls could be resolved")
         return "\n".join(parts)
+
+    def to_dict(self) -> dict[str, Any]:
+        return {
+            "symbols": {q: s.to_dict() for q, s in self.symbols.items()},
+            "findings": [f.to_dict() for f in self.findings],
+            "diagrams": self.diagrams,
+            "parse_failures": [e.to_dict() for e in self.parse_failures],
+            "resolution_failures": self.resolution_failures,
+            "rule_failures": [f.to_dict() for f in self.rule_failures],
+            "llm_failures": [f.to_dict() for f in self.llm_failures],
+            "analysis_coverage": self.analysis_coverage,
+            "resolution_rate": self.resolution_rate,
+            "is_complete": self.is_complete,
+            "summary_warning": self.summary_warning()
+        }
+
+    def to_json(self, indent: int | None = None) -> str:
+        return json.dumps(self.to_dict(), indent=indent)
