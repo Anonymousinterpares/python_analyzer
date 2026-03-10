@@ -1,0 +1,350 @@
+classDiagram
+    class tests_test_agent_refinement_MockLLMClient {
+        +__init__
+        +generate
+    }
+    class tests_test_caching_test_caching_parser_saves_time_MockParser {
+        +__init__
+        +parse_file
+    }
+    src_codemapper_parser_adapter_PythonASTParser <|-- tests_test_caching_test_caching_parser_saves_time_MockParser
+    class src_codemapper_config_settings_CodeMapperConfigError {
+    }
+    Exception <|-- src_codemapper_config_settings_CodeMapperConfigError
+    class src_codemapper_config_settings_Config {
+        +to_dict
+        +load
+    }
+    class src_codemapper_core_engine_CodeMapperEngine {
+        +__init__
+        +parser
+        +_discover_files
+        +_parse_worker
+        +run
+        +_get_module_name
+    }
+    class src_codemapper_core_utils_PathResolver {
+        +__init__
+        +get_module_name
+        +get_file_path
+    }
+    class src_codemapper_llm_sandbox_TestResult {
+        +from_pytest_output
+    }
+    class gui_node_modules_katex_src_metrics_parse_tfm_CharInfoWord {
+        +__init__
+        +has_ligkern
+        +ligkern_start
+    }
+    object <|-- gui_node_modules_katex_src_metrics_parse_tfm_CharInfoWord
+    class gui_node_modules_katex_src_metrics_parse_tfm_LigKernProgram {
+        +__init__
+        +execute
+    }
+    object <|-- gui_node_modules_katex_src_metrics_parse_tfm_LigKernProgram
+    class gui_node_modules_katex_src_metrics_parse_tfm_TfmCharMetrics {
+        +__init__
+    }
+    object <|-- gui_node_modules_katex_src_metrics_parse_tfm_TfmCharMetrics
+    class gui_node_modules_katex_src_metrics_parse_tfm_TfmFile {
+        +__init__
+        +get_char_metrics
+    }
+    object <|-- gui_node_modules_katex_src_metrics_parse_tfm_TfmFile
+    class gui_node_modules_katex_src_metrics_parse_tfm_TfmReader {
+        +__init__
+        +read_byte
+        +read_halfword
+        +read_word
+        +read_fixword
+        +read_bcpl
+    }
+    object <|-- gui_node_modules_katex_src_metrics_parse_tfm_TfmReader
+    class src_codemapper_parser_cache_AnalysisCache {
+        +__init__
+        +_init_schema
+        +get
+        +store
+        +get_all_cached_edges
+        +close
+    }
+    class src_codemapper_parser_cache_TransitiveCacheInvalidator {
+        +__init__
+        +load_from_cache
+        +build_import_graph
+        +_get_or_add_node
+        +get_stale_files
+    }
+    class src_codemapper_parser_cache_CachingParser {
+        +__init__
+        +parse_file
+    }
+    src_codemapper_parser_adapter_SourceParser <|-- src_codemapper_parser_cache_CachingParser
+    class src_codemapper_parser_adapter_SourceParser {
+        +parse_file
+    }
+    Protocol <|-- src_codemapper_parser_adapter_SourceParser
+    class src_codemapper_parser_adapter_PythonASTParser {
+        +parse_file
+    }
+    class src_codemapper_parser_adapter_SymbolExtractor {
+        +__init__
+        +extract
+        +current_scope
+        +visit_ClassDef
+        +visit_Call
+        +visit_Assign
+        +visit_Import
+        +visit_ImportFrom
+        +visit_FunctionDef
+        +visit_AsyncFunctionDef
+    }
+    ast_NodeVisitor <|-- src_codemapper_parser_adapter_SymbolExtractor
+    class src_codemapper_llm_agent_LLMClientProtocol {
+        +generate
+    }
+    Protocol <|-- src_codemapper_llm_agent_LLMClientProtocol
+    class src_codemapper_llm_agent_UnifiedLLMClient {
+        +__init__
+        +_get_default_api_key
+        +generate
+        +_generate_sync
+        +_call_openai_compatible
+        +_call_google
+        +_call_ollama
+    }
+    class src_codemapper_llm_agent_LogicChain {
+    }
+    BaseModel <|-- src_codemapper_llm_agent_LogicChain
+    class src_codemapper_llm_agent_LogicChainExtractor {
+        +__init__
+        +extract_chains
+    }
+    class src_codemapper_llm_agent_ContextBundleGenerator {
+        +__init__
+        +_read_lines
+        +_get_source_range
+        +generate
+    }
+    class src_codemapper_llm_agent_TestGenerationAgent {
+        +__init__
+        +generate_tests
+        +_extract_python_code
+        +_validate_in_sandbox
+        +_build_prompt
+        +_build_refinement_prompt
+    }
+    class src_codemapper_parser_resolver_ResolverCache {
+        +__init__
+    }
+    class src_codemapper_parser_resolver_NameResolver {
+        +__init__
+        +resolve_call
+        +_resolve_call_inner
+        +_resolve_bare_name
+        +_resolve_attribute_call
+        +_infer_local_type
+        +_resolve_expression
+        +_find_containing_class
+        +_resolve_method_on_class
+        +_astroid_infer_attribute
+        +_normalize_astroid_qname
+        +_find_astroid_node
+        +_get_module_for_scope
+    }
+    class src_codemapper_parser_resolver_ImportMapBuilder {
+        +build
+        +_resolve_relative_import
+    }
+    class src_codemapper_core_graph_CodeGraph {
+        +__init__
+        +get_callers
+        +has_edge
+        +node_count
+        +edge_count
+        +get_all_edges
+        +to_dict
+    }
+    class src_codemapper_core_graph_GraphBuilder {
+        +__init__
+        +_get_or_add_node
+        +add_edge
+        +finalize
+    }
+    class src_codemapper_rules_engine_RuleConfig {
+    }
+    class src_codemapper_rules_engine_RuleContext {
+    }
+    class src_codemapper_rules_engine_AnalysisRule {
+        +rule_id
+        +name
+        +default_severity
+        +category
+        +check
+    }
+    Protocol <|-- src_codemapper_rules_engine_AnalysisRule
+    class src_codemapper_rules_engine_RuleEngine {
+        +__init__
+        +load_rule
+        +discover_rules
+        +_is_rule_enabled
+        +execute
+        +_find_node_in_tree
+    }
+    class src_codemapper_rules_external_QualityToolRunner {
+        +__init__
+        +_map_pylint_severity
+        +run_pylint
+        +run_mypy
+        +run_all
+    }
+    class src_codemapper_reporters_mermaid_MermaidGenerator {
+        +__init__
+        +_sanitize_id
+        +generate_class_diagram
+        +generate_call_diagram
+        +export_all
+    }
+    class src_codemapper_runtime_privacy_PrivacySanitizer {
+        +sanitize_args
+        +_safe_repr
+    }
+    class src_codemapper_runtime_queue_EventQueue {
+        +__init__
+        +push
+        +pop_all
+    }
+    class src_codemapper_runtime_hook_InstrumentingTransformer {
+        +__init__
+        +visit_Module
+        +visit_FunctionDef
+        +visit_AsyncFunctionDef
+        +_inject_trace
+    }
+    ast_NodeTransformer <|-- src_codemapper_runtime_hook_InstrumentingTransformer
+    class src_codemapper_runtime_hook_InstrumentingLoader {
+        +__init__
+        +get_filename
+        +get_data
+        +get_code
+    }
+    importlib_abc_SourceLoader <|-- src_codemapper_runtime_hook_InstrumentingLoader
+    class src_codemapper_runtime_hook_InstrumentingImportHook {
+        +__init__
+        +find_spec
+    }
+    importlib_abc_MetaPathFinder <|-- src_codemapper_runtime_hook_InstrumentingImportHook
+    class src_codemapper_rules_builtin_cm001_missing_else_CM001MissingElseRule {
+        +rule_id
+        +name
+        +default_severity
+        +category
+        +check
+        +visit_If
+    }
+    src_codemapper_rules_engine_AnalysisRule <|-- src_codemapper_rules_builtin_cm001_missing_else_CM001MissingElseRule
+    class src_codemapper_rules_builtin_cm001_missing_else_CM001MissingElseRule_check_IfVisitor {
+        +visit_If
+    }
+    ast_NodeVisitor <|-- src_codemapper_rules_builtin_cm001_missing_else_CM001MissingElseRule_check_IfVisitor
+    class src_codemapper_rules_builtin_cm002_bare_except_CM002BareExceptRule {
+        +rule_id
+        +name
+        +default_severity
+        +category
+        +check
+        +visit_ExceptHandler
+        +_is_exception_type
+        +_is_swallowing
+    }
+    src_codemapper_rules_engine_AnalysisRule <|-- src_codemapper_rules_builtin_cm002_bare_except_CM002BareExceptRule
+    class src_codemapper_rules_builtin_cm002_bare_except_CM002BareExceptRule_check_ExceptVisitor {
+        +visit_ExceptHandler
+        +_is_exception_type
+        +_is_swallowing
+    }
+    ast_NodeVisitor <|-- src_codemapper_rules_builtin_cm002_bare_except_CM002BareExceptRule_check_ExceptVisitor
+    class src_codemapper_core_dfa_taint_TaintState {
+        +union
+        +__eq__
+    }
+    class src_codemapper_core_dfa_taint_TaintAnalyzer {
+        +__init__
+        +analyze
+        +_get_all_nodes
+        +_compute_in_state
+        +_get_inverse_sanitized_vars
+        +_transfer
+        +_get_assign_targets
+        +_is_tainted_expression
+        +_get_func_name
+        +_get_sanitized_vars
+        +_check_for_sinks
+    }
+    class src_codemapper_core_dfa_cfg_CFGEdge {
+    }
+    class src_codemapper_core_dfa_cfg_CFGNode {
+        +__repr__
+        +__hash__
+        +__eq__
+        +add_successor
+    }
+    class src_codemapper_core_dfa_cfg_CFGBuilder {
+        +__init__
+        +_new_node
+        +build_for_function
+        +_build_sequence
+        +_build_stmt
+        +_build_if
+        +_build_loop
+    }
+    class src_codemapper_core_models_SymbolType {
+    }
+    Enum <|-- src_codemapper_core_models_SymbolType
+    class src_codemapper_core_models_EdgeType {
+    }
+    Enum <|-- src_codemapper_core_models_EdgeType
+    class src_codemapper_core_models_Severity {
+    }
+    Enum <|-- src_codemapper_core_models_Severity
+    class src_codemapper_core_models_Parameter {
+    }
+    class src_codemapper_core_models_Symbol {
+        +to_dict
+        +from_dict
+    }
+    class src_codemapper_core_models_Finding {
+        +to_dict
+    }
+    class src_codemapper_core_models_RawEdge {
+        +to_dict
+        +from_dict
+    }
+    class src_codemapper_core_models_ParseError {
+        +to_dict
+    }
+    class src_codemapper_core_models_ParseResult {
+        +populate_json
+        +from_json
+    }
+    class src_codemapper_core_models_RuleFailure {
+        +to_dict
+    }
+    class src_codemapper_core_models_LLMFailure {
+        +to_dict
+    }
+    class src_codemapper_core_models_AnalysisReport {
+        +is_complete
+        +summary_warning
+        +to_dict
+        +to_json
+    }
+    class src_codemapper_rules_builtin_cm003_unguarded_none_CM003UnguardedNoneRule {
+        +rule_id
+        +name
+        +default_severity
+        +category
+        +check
+        +_can_return_none
+    }
+    src_codemapper_rules_engine_AnalysisRule <|-- src_codemapper_rules_builtin_cm003_unguarded_none_CM003UnguardedNoneRule

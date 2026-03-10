@@ -11,12 +11,19 @@
     "fs:default",
     "fs:read-all",
     {
+      "identifier": "fs:allow-read-file",
+      "allow": [
+        { "path": "D:/coding/**", "recursive": true },
+        { "path": "C:/Users/piotr/.gemini/tmp/python-analyzer/**", "recursive": true }
+      ]
+    },
+    {
       "identifier": "shell:allow-execute",
       "allow": [
         {
           "args": true,
           "sidecar": true,
-          "name": "bin/codemapper-engine"
+          "name": "codemapper-engine"
         }
       ]
     },

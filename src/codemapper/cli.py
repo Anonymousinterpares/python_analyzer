@@ -34,6 +34,8 @@ def main() -> int:
     scan_parser.add_argument("--phases", type=str, help="Comma-separated phases to run (parse,analyze,diagram)")
     scan_parser.add_argument("--verbose", action="store_true", help="Enable verbose logging")
     scan_parser.add_argument("--gui-mode", action="store_true", help="Enable JSON-formatted logging for GUI integration")
+    scan_parser.add_argument("--provider", type=str, help="LLM provider override")
+    scan_parser.add_argument("--model", type=str, help="LLM model override")
 
     # codemapper diagram
     diag_parser = subparsers.add_parser("diagram", help="Generate architectural diagrams")
@@ -51,6 +53,7 @@ def main() -> int:
     test_parser = subparsers.add_parser("generate-tests", help="Generate verified unit tests via LLM")
     test_parser.add_argument("target", type=str, help="Path to target file or directory")
     test_parser.add_argument("--model", type=str, help="LLM model to use")
+    test_parser.add_argument("--provider", type=str, help="LLM provider override")
 
     # codemapper report
     report_parser = subparsers.add_parser("report", help="Generate or export analysis reports")
@@ -107,6 +110,12 @@ def handle_scan(args: argparse.Namespace) -> int:
     if not gui_mode:
         logger.info("Starting CodeMapper engine orchestration...", target=str(target_path))
     
+    # Provider overrides via CLI
+    if args.provider:
+        os.environ["CODEMAPPER_LLM_PROVIDER"] = args.provider
+    if args.model:
+        os.environ["CODEMAPPER_LLM_MODEL"] = args.model
+
     engine = CodeMapperEngine(target_path, config=config)
     
     # We could theoretically inject a progress callback into engine.run() 
@@ -244,7 +253,7 @@ async def _async_handle_test_gen(args: argparse.Namespace) -> int:
         return 0
 
     # 3. Setup LLM Client
-    provider = os.getenv("CODEMAPPER_LLM_PROVIDER", "openai")
+    provider = args.provider or os.getenv("CODEMAPPER_LLM_PROVIDER", "openai")
     model = args.model or os.getenv("CODEMAPPER_LLM_MODEL", "gpt-4")
     client = UnifiedLLMClient(provider=provider, model=model)
     

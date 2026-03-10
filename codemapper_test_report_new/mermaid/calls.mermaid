@@ -1,0 +1,1340 @@
+flowchart TD
+    test_observe_hello[hello]
+    builtins_print[print]
+    test_observe_hello -->|calls| builtins_print
+    test_observe_main[main]
+    test_observe_main -->|calls| test_observe_hello
+    test_observe_main -->|calls| test_observe_hello
+    test_observe[test_observe]
+    test_observe -->|calls| test_observe_main
+    tests_test_astroid_inference_test_astroid_inference_self_attribute[test_astroid_inference_self_attribute]
+    pathlib_Path[Path]
+    tests_test_astroid_inference_test_astroid_inference_self_attribute -->|calls| pathlib_Path
+    codemapper_core_models_Symbol[Symbol]
+    tests_test_astroid_inference_test_astroid_inference_self_attribute -->|calls| codemapper_core_models_Symbol
+    tests_test_astroid_inference_test_astroid_inference_self_attribute -->|calls| codemapper_core_models_Symbol
+    tests_test_astroid_inference_test_astroid_inference_self_attribute -->|calls| codemapper_core_models_Symbol
+    tests_test_astroid_inference_test_astroid_inference_self_attribute -->|calls| codemapper_core_models_Symbol
+    tests_test_astroid_inference_test_astroid_inference_self_attribute -->|calls| codemapper_core_models_Symbol
+    tests_test_astroid_inference_test_astroid_inference_self_attribute -->|calls| codemapper_core_models_Symbol
+    builtins_next[next]
+    tests_test_astroid_inference_test_astroid_inference_self_attribute -->|calls| builtins_next
+    builtins_isinstance[isinstance]
+    tests_test_astroid_inference_test_astroid_inference_self_attribute -->|calls| builtins_isinstance
+    tests_test_astroid_inference_test_astroid_inference_self_attribute -->|calls| builtins_isinstance
+    codemapper_parser_resolver_NameResolver[NameResolver]
+    tests_test_astroid_inference_test_astroid_inference_self_attribute -->|calls| codemapper_parser_resolver_NameResolver
+    tests_test_astroid_inference_test_astroid_inference_self_attribute -->|calls| builtins_print
+    tests_test_agent_refinement_MockLLMClient_generate[generate]
+    builtins_len[len]
+    tests_test_agent_refinement_MockLLMClient_generate -->|calls| builtins_len
+    tests_test_agent_refinement_test_test_generation_agent_refinement[test_test_generation_agent_refinement]
+    tests_test_agent_refinement_MockLLMClient[MockLLMClient]
+    tests_test_agent_refinement_test_test_generation_agent_refinement -->|calls| tests_test_agent_refinement_MockLLMClient
+    codemapper_llm_agent_TestGenerationAgent[TestGenerationAgent]
+    tests_test_agent_refinement_test_test_generation_agent_refinement -->|calls| codemapper_llm_agent_TestGenerationAgent
+    codemapper_llm_agent_LogicChain[LogicChain]
+    tests_test_agent_refinement_test_test_generation_agent_refinement -->|calls| codemapper_llm_agent_LogicChain
+    tests_test_cm_extended_rules_test_cm002_bare_except[test_cm002_bare_except]
+    codemapper_rules_builtin_cm002_bare_except_CM002BareExceptRule[CM002BareExceptRule]
+    tests_test_cm_extended_rules_test_cm002_bare_except -->|calls| codemapper_rules_builtin_cm002_bare_except_CM002BareExceptRule
+    tests_test_cm_extended_rules_test_cm002_bare_except -->|calls| codemapper_core_models_Symbol
+    tests_test_cm_extended_rules_test_cm002_bare_except -->|calls| pathlib_Path
+    codemapper_rules_engine_RuleContext[RuleContext]
+    tests_test_cm_extended_rules_test_cm002_bare_except -->|calls| codemapper_rules_engine_RuleContext
+    tests_test_cm_extended_rules_test_cm002_bare_except -->|calls| builtins_len
+    builtins_any[any]
+    tests_test_cm_extended_rules_test_cm002_bare_except -->|calls| builtins_any
+    tests_test_cm_extended_rules_test_cm002_bare_except -->|calls| builtins_any
+    tests_test_cm_extended_rules_test_cm003_unguarded_none[test_cm003_unguarded_none]
+    codemapper_rules_builtin_cm003_unguarded_none_CM003UnguardedNoneRule[CM003UnguardedNoneRule]
+    tests_test_cm_extended_rules_test_cm003_unguarded_none -->|calls| codemapper_rules_builtin_cm003_unguarded_none_CM003UnguardedNoneRule
+    tests_test_cm_extended_rules_test_cm003_unguarded_none -->|calls| codemapper_core_models_Symbol
+    tests_test_cm_extended_rules_test_cm003_unguarded_none -->|calls| pathlib_Path
+    codemapper_core_graph_GraphBuilder[GraphBuilder]
+    tests_test_cm_extended_rules_test_cm003_unguarded_none -->|calls| codemapper_core_graph_GraphBuilder
+    tests_test_cm_extended_rules_test_cm003_unguarded_none -->|calls| codemapper_rules_engine_RuleContext
+    tests_test_cm_extended_rules_test_cm003_unguarded_none -->|calls| builtins_len
+    tests_test_caching_test_caching_parser_saves_time_MockParser_parse_file[parse_file]
+    builtins_super[super]
+    tests_test_caching_test_caching_parser_saves_time_MockParser_parse_file -->|calls| builtins_super
+    tests_test_caching_test_caching_parser_saves_time[test_caching_parser_saves_time]
+    tests_test_caching_test_caching_parser_saves_time_MockParser[MockParser]
+    tests_test_caching_test_caching_parser_saves_time -->|calls| tests_test_caching_test_caching_parser_saves_time_MockParser
+    codemapper_parser_cache_CachingParser[CachingParser]
+    tests_test_caching_test_caching_parser_saves_time -->|calls| codemapper_parser_cache_CachingParser
+    tests_test_caching_test_transitive_cache_invalidator[test_transitive_cache_invalidator]
+    codemapper_core_utils_PathResolver[PathResolver]
+    tests_test_caching_test_transitive_cache_invalidator -->|calls| codemapper_core_utils_PathResolver
+    codemapper_parser_cache_AnalysisCache[AnalysisCache]
+    tests_test_caching_test_transitive_cache_invalidator -->|calls| codemapper_parser_cache_AnalysisCache
+    codemapper_parser_cache_TransitiveCacheInvalidator[TransitiveCacheInvalidator]
+    tests_test_caching_test_transitive_cache_invalidator -->|calls| codemapper_parser_cache_TransitiveCacheInvalidator
+    codemapper_core_models_ParseResult[ParseResult]
+    tests_test_caching_test_transitive_cache_invalidator -->|calls| codemapper_core_models_ParseResult
+    codemapper_core_models_RawEdge[RawEdge]
+    tests_test_caching_test_transitive_cache_invalidator -->|calls| codemapper_core_models_RawEdge
+    builtins_str[str]
+    tests_test_caching_test_transitive_cache_invalidator -->|calls| builtins_str
+    tests_test_caching_test_transitive_cache_invalidator -->|calls| codemapper_core_models_ParseResult
+    tests_test_caching_test_transitive_cache_invalidator -->|calls| codemapper_core_models_RawEdge
+    tests_test_caching_test_transitive_cache_invalidator -->|calls| builtins_str
+    tests_test_caching_test_transitive_cache_invalidator -->|calls| codemapper_core_models_ParseResult
+    tests_test_engine_integration_test_engine_multi_file_integration[test_engine_multi_file_integration]
+    codemapper_core_engine_CodeMapperEngine[CodeMapperEngine]
+    tests_test_engine_integration_test_engine_multi_file_integration -->|calls| codemapper_core_engine_CodeMapperEngine
+    tests_test_engine_integration_test_engine_multi_file_integration -->|calls| builtins_len
+    tests_test_agent_test_logic_chain_extraction[test_logic_chain_extraction]
+    codemapper_parser_adapter_PythonASTParser[PythonASTParser]
+    tests_test_agent_test_logic_chain_extraction -->|calls| codemapper_parser_adapter_PythonASTParser
+    tests_test_agent_test_logic_chain_extraction -->|calls| codemapper_core_graph_GraphBuilder
+    codemapper_llm_agent_LogicChainExtractor[LogicChainExtractor]
+    tests_test_agent_test_logic_chain_extraction -->|calls| codemapper_llm_agent_LogicChainExtractor
+    tests_test_agent_test_logic_chain_extraction -->|calls| builtins_len
+    tests_test_agent_test_logic_chain_extraction -->|calls| builtins_any
+    tests_test_agent_test_context_bundle_generator[test_context_bundle_generator]
+    tests_test_agent_test_context_bundle_generator -->|calls| codemapper_parser_adapter_PythonASTParser
+    codemapper_core_models_Finding[Finding]
+    tests_test_agent_test_context_bundle_generator -->|calls| codemapper_core_models_Finding
+    codemapper_llm_agent_ContextBundleGenerator[ContextBundleGenerator]
+    tests_test_agent_test_context_bundle_generator -->|calls| codemapper_llm_agent_ContextBundleGenerator
+    tests_test_agent_test_context_bundle_generator -->|calls| codemapper_llm_agent_LogicChain
+    tests_test_agent_test_context_bundle_generator -->|calls| builtins_len
+    tests_test_core_graph_test_graph_builder_and_facade[test_graph_builder_and_facade]
+    tests_test_core_graph_test_graph_builder_and_facade -->|calls| codemapper_core_graph_GraphBuilder
+    tests_test_core_graph_test_graph_builder_and_facade -->|calls| builtins_isinstance
+    tests_test_core_graph_test_graph_builder_and_facade -->|calls| builtins_len
+    tests_test_core_graph_test_graph_builder_and_facade -->|calls| builtins_len
+    tests_test_core_graph_test_graph_builder_and_facade -->|calls| builtins_len
+    tests_test_core_graph_test_missing_nodes[test_missing_nodes]
+    tests_test_core_graph_test_missing_nodes -->|calls| codemapper_core_graph_GraphBuilder
+    tests_test_core_graph_test_missing_nodes -->|calls| builtins_len
+    tests_test_core_graph_test_graph_invariants[test_graph_invariants]
+    tests_test_core_graph_test_graph_invariants -->|calls| codemapper_core_graph_GraphBuilder
+    builtins_set[set]
+    tests_test_core_graph_test_graph_invariants -->|calls| builtins_set
+    tests_test_core_graph_test_graph_invariants -->|calls| builtins_len
+    tests_test_core_graph_test_graph_invariants -->|calls| builtins_len
+    tests_test_core_graph_test_graph_invariants -->|calls| builtins_len
+    tests_test_core_graph_test_graph_invariants -->|calls| builtins_len
+    builtins_sorted[sorted]
+    tests_test_core_graph_test_graph_invariants -->|calls| builtins_sorted
+    tests_test_core_graph_test_graph_invariants -->|calls| builtins_sorted
+    hypothesis_given[given]
+    tests_test_core_graph_test_graph_invariants -->|calls| hypothesis_given
+    tests_test_golden_files_test_golden_file_circular_dependency[test_golden_file_circular_dependency]
+    tests_test_golden_files_test_golden_file_circular_dependency -->|calls| codemapper_core_engine_CodeMapperEngine
+    tests_test_golden_files_test_golden_file_broken_imports[test_golden_file_broken_imports]
+    tests_test_golden_files_test_golden_file_broken_imports -->|calls| codemapper_core_engine_CodeMapperEngine
+    tests_test_golden_files_test_golden_file_broken_imports -->|calls| builtins_any
+    tests_test_golden_files_test_golden_file_complex_mro[test_golden_file_complex_mro]
+    tests_test_golden_files_test_golden_file_complex_mro -->|calls| codemapper_core_engine_CodeMapperEngine
+    tests_test_import_builder_test_import_map_builder_basic[test_import_map_builder_basic]
+    tests_test_import_builder_test_import_map_builder_basic -->|calls| codemapper_parser_adapter_PythonASTParser
+    codemapper_parser_resolver_ImportMapBuilder[ImportMapBuilder]
+    tests_test_import_builder_test_import_map_builder_basic -->|calls| codemapper_parser_resolver_ImportMapBuilder
+    tests_test_import_builder_test_import_map_builder_relative[test_import_map_builder_relative]
+    tests_test_import_builder_test_import_map_builder_relative -->|calls| codemapper_parser_adapter_PythonASTParser
+    tests_test_import_builder_test_import_map_builder_relative -->|calls| codemapper_parser_resolver_ImportMapBuilder
+    tests_test_hook_test_instrumentation_hook[test_instrumentation_hook]
+    tests_test_hook_test_instrumentation_hook -->|calls| builtins_str
+    codemapper_runtime_hook_install_hook[install_hook]
+    tests_test_hook_test_instrumentation_hook -->|calls| codemapper_runtime_hook_install_hook
+    codemapper_runtime_hook_clear_events[clear_events]
+    tests_test_hook_test_instrumentation_hook -->|calls| codemapper_runtime_hook_clear_events
+    codemapper_runtime_hook_get_events[get_events]
+    tests_test_hook_test_instrumentation_hook -->|calls| codemapper_runtime_hook_get_events
+    tests_test_hook_test_instrumentation_hook -->|calls| builtins_len
+    tests_test_hook_test_instrumentation_hook -->|calls| builtins_len
+    tests_test_hook_test_instrumentation_hook -->|calls| builtins_str
+    tests_test_hook_test_instrumentation_hook -->|calls| builtins_str
+    tests_test_hook_test_instrumentation_live_load[test_instrumentation_live_load]
+    tests_test_hook_test_instrumentation_live_load -->|calls| builtins_str
+    tests_test_hook_test_instrumentation_live_load -->|calls| codemapper_runtime_hook_install_hook
+    tests_test_hook_test_instrumentation_live_load -->|calls| codemapper_runtime_hook_clear_events
+    tests_test_hook_test_instrumentation_live_load -->|calls| builtins_str
+    tests_test_hook_test_instrumentation_live_load -->|calls| codemapper_runtime_hook_get_events
+    tests_test_hook_test_instrumentation_live_load -->|calls| builtins_len
+    tests_test_hook_test_instrumentation_live_load -->|calls| builtins_str
+    tests_test_hook_test_instrumentation_live_load -->|calls| builtins_str
+    tests_test_cm001_missing_else_test_cm001_golden_file[test_cm001_golden_file]
+    tests_test_cm001_missing_else_test_cm001_golden_file -->|calls| pathlib_Path
+    tests_test_cm001_missing_else_test_cm001_golden_file -->|calls| codemapper_core_models_Symbol
+    codemapper_core_graph_CodeGraph[CodeGraph]
+    tests_test_cm001_missing_else_test_cm001_golden_file -->|calls| codemapper_core_graph_CodeGraph
+    tests_test_cm001_missing_else_test_cm001_golden_file -->|calls| codemapper_rules_engine_RuleContext
+    codemapper_rules_builtin_cm001_missing_else_CM001MissingElseRule[CM001MissingElseRule]
+    tests_test_cm001_missing_else_test_cm001_golden_file -->|calls| codemapper_rules_builtin_cm001_missing_else_CM001MissingElseRule
+    tests_test_cm001_missing_else_test_cm001_golden_file -->|calls| builtins_len
+    tests_test_cm001_missing_else_test_cm001_golden_file -->|calls| builtins_len
+    tests_test_cm001_missing_else_test_cm001_golden_file -->|calls| builtins_len
+    tests_test_cm001_missing_else_test_cm001_golden_file -->|calls| builtins_len
+    builtins_zip[zip]
+    tests_test_cm001_missing_else_test_cm001_golden_file -->|calls| builtins_zip
+    tests_test_integration_failures_test_integration_pipeline_failure[test_integration_pipeline_failure]
+    tests_test_integration_failures_test_integration_pipeline_failure -->|calls| codemapper_parser_adapter_PythonASTParser
+    tests_test_integration_failures_test_integration_pipeline_failure -->|calls| builtins_len
+    tests_test_integration_failures_test_integration_pipeline_failure -->|calls| codemapper_core_graph_GraphBuilder
+    codemapper_rules_engine_RuleEngine[RuleEngine]
+    tests_test_integration_failures_test_integration_pipeline_failure -->|calls| codemapper_rules_engine_RuleEngine
+    tests_test_integration_failures_test_integration_pipeline_failure -->|calls| codemapper_rules_builtin_cm001_missing_else_CM001MissingElseRule
+    tests_test_integration_failures_test_integration_pipeline_failure -->|calls| builtins_len
+    tests_test_integration_failures_test_call_extraction[test_call_extraction]
+    tests_test_integration_failures_test_call_extraction -->|calls| codemapper_parser_adapter_PythonASTParser
+    tests_test_integration_failures_test_call_extraction -->|calls| builtins_len
+    tests_test_mermaid_generator_test_mermaid_generator_integration[test_mermaid_generator_integration]
+    tests_test_mermaid_generator_test_mermaid_generator_integration -->|calls| codemapper_core_engine_CodeMapperEngine
+    codemapper_reporters_mermaid_MermaidGenerator[MermaidGenerator]
+    tests_test_mermaid_generator_test_mermaid_generator_integration -->|calls| codemapper_reporters_mermaid_MermaidGenerator
+    tests_test_negative_cases_test_negative_malformed_config[test_negative_malformed_config]
+    tests_test_negative_cases_test_negative_malformed_config -->|calls| builtins_str
+    tests_test_negative_cases_test_negative_syntax_error_in_source[test_negative_syntax_error_in_source]
+    tests_test_negative_cases_test_negative_syntax_error_in_source -->|calls| codemapper_core_engine_CodeMapperEngine
+    tests_test_negative_cases_test_negative_syntax_error_in_source -->|calls| builtins_len
+    tests_test_negative_cases_test_negative_syntax_error_in_source -->|calls| builtins_any
+    tests_test_negative_cases_test_negative_syntax_error_in_source -->|calls| builtins_str
+    tests_test_negative_cases_test_negative_nonexistent_project_root[test_negative_nonexistent_project_root]
+    tests_test_negative_cases_test_negative_nonexistent_project_root -->|calls| pathlib_Path
+    tests_test_negative_cases_test_negative_nonexistent_project_root -->|calls| codemapper_core_engine_CodeMapperEngine
+    tests_test_negative_cases_test_negative_nonexistent_project_root -->|calls| builtins_len
+    tests_test_negative_cases_test_negative_empty_file[test_negative_empty_file]
+    tests_test_negative_cases_test_negative_empty_file -->|calls| codemapper_core_engine_CodeMapperEngine
+    tests_test_negative_cases_test_negative_empty_file -->|calls| builtins_len
+    tests_test_parser_adapter_test_parser_valid_file[test_parser_valid_file]
+    tests_test_parser_adapter_test_parser_valid_file -->|calls| codemapper_parser_adapter_PythonASTParser
+    tests_test_parser_adapter_test_parser_valid_file -->|calls| builtins_len
+    tests_test_parser_adapter_test_parser_invalid_syntax[test_parser_invalid_syntax]
+    tests_test_parser_adapter_test_parser_invalid_syntax -->|calls| codemapper_parser_adapter_PythonASTParser
+    tests_test_parser_adapter_test_parser_invalid_syntax -->|calls| builtins_len
+    tests_test_parser_adapter_test_parser_missing_file[test_parser_missing_file]
+    tests_test_parser_adapter_test_parser_missing_file -->|calls| codemapper_parser_adapter_PythonASTParser
+    tests_test_parser_adapter_test_parser_missing_file -->|calls| builtins_len
+    tests_test_quality_runner_test_quality_tool_runner_integration[test_quality_tool_runner_integration]
+    codemapper_rules_external_QualityToolRunner[QualityToolRunner]
+    tests_test_quality_runner_test_quality_tool_runner_integration -->|calls| codemapper_rules_external_QualityToolRunner
+    tests_test_quality_runner_test_quality_tool_runner_integration -->|calls| builtins_isinstance
+    tests_test_quality_runner_test_quality_tool_runner_integration -->|calls| builtins_len
+    builtins_all[all]
+    tests_test_quality_runner_test_quality_tool_runner_integration -->|calls| builtins_all
+    tests_test_quality_runner_test_quality_tool_runner_integration -->|calls| builtins_isinstance
+    tests_test_quality_runner_test_quality_tool_runner_integration -->|calls| builtins_any
+    tests_test_quality_runner_test_quality_tool_runner_integration -->|calls| builtins_len
+    tests_test_sandbox_test_sandbox_executes_passing_test[test_sandbox_executes_passing_test]
+    codemapper_llm_sandbox_run_tests_sandboxed[run_tests_sandboxed]
+    tests_test_sandbox_test_sandbox_executes_passing_test -->|calls| codemapper_llm_sandbox_run_tests_sandboxed
+    tests_test_sandbox_test_sandbox_executes_passing_test -->|calls| builtins_print
+    tests_test_sandbox_test_sandbox_executes_passing_test -->|calls| builtins_print
+    tests_test_sandbox_test_sandbox_executes_failing_test[test_sandbox_executes_failing_test]
+    tests_test_sandbox_test_sandbox_executes_failing_test -->|calls| codemapper_llm_sandbox_run_tests_sandboxed
+    tests_test_serialization_test_ast_node_serialization_unparse[test_ast_node_serialization_unparse]
+    codemapper_core_utils_serialize_ast_node[serialize_ast_node]
+    tests_test_serialization_test_ast_node_serialization_unparse -->|calls| codemapper_core_utils_serialize_ast_node
+    tests_test_serialization_test_ast_node_serialization_unparse -->|calls| builtins_isinstance
+    tests_test_serialization_test_ast_node_serialization_dump_fallback[test_ast_node_serialization_dump_fallback]
+    tests_test_serialization_test_ast_node_serialization_dump_fallback -->|calls| codemapper_core_utils_serialize_ast_node
+    tests_test_serialization_test_ast_node_serialization_dump_fallback -->|calls| codemapper_core_utils_serialize_ast_node
+    tests_test_serialization_test_ast_node_deserialization_expression[test_ast_node_deserialization_expression]
+    codemapper_core_utils_deserialize_ast_node[deserialize_ast_node]
+    tests_test_serialization_test_ast_node_deserialization_expression -->|calls| codemapper_core_utils_deserialize_ast_node
+    tests_test_serialization_test_ast_node_deserialization_expression -->|calls| builtins_isinstance
+    tests_test_serialization_test_ast_node_deserialization_expression -->|calls| builtins_isinstance
+    tests_test_serialization_test_ast_node_deserialization_module[test_ast_node_deserialization_module]
+    tests_test_serialization_test_ast_node_deserialization_module -->|calls| codemapper_core_utils_deserialize_ast_node
+    tests_test_serialization_test_ast_node_deserialization_module -->|calls| builtins_isinstance
+    tests_test_serialization_test_ast_node_deserialization_module -->|calls| builtins_len
+    tests_test_serialization_test_ast_node_deserialization_fallback[test_ast_node_deserialization_fallback]
+    tests_test_serialization_test_ast_node_deserialization_fallback -->|calls| codemapper_core_utils_deserialize_ast_node
+    tests_test_serialization_test_symbol_serialization_roundtrip[test_symbol_serialization_roundtrip]
+    tests_test_serialization_test_symbol_serialization_roundtrip -->|calls| codemapper_core_models_Symbol
+    tests_test_serialization_test_symbol_serialization_roundtrip -->|calls| pathlib_Path
+    tests_test_serialization_test_symbol_serialization_roundtrip -->|calls| builtins_isinstance
+    tests_test_serialization_test_symbol_serialization_roundtrip -->|calls| builtins_isinstance
+    tests_test_serialization_test_raw_edge_serialization_roundtrip[test_raw_edge_serialization_roundtrip]
+    tests_test_serialization_test_raw_edge_serialization_roundtrip -->|calls| codemapper_core_models_RawEdge
+    tests_test_serialization_test_raw_edge_serialization_roundtrip -->|calls| builtins_isinstance
+    tests_test_serialization_test_raw_edge_serialization_roundtrip -->|calls| builtins_isinstance
+    tests_test_parser_resolver__setup_resolver[_setup_resolver]
+    tests_test_parser_resolver__setup_resolver -->|calls| codemapper_parser_adapter_PythonASTParser
+    tests_test_parser_resolver__setup_resolver -->|calls| pathlib_Path
+    tests_test_parser_resolver__setup_resolver -->|calls| codemapper_parser_resolver_ImportMapBuilder
+    tests_test_parser_resolver__setup_resolver -->|calls| codemapper_parser_resolver_NameResolver
+    tests_test_parser_resolver_test_name_resolver_legb_scoping[test_name_resolver_legb_scoping]
+    tests_test_parser_resolver_test_name_resolver_legb_scoping -->|calls| tests_test_parser_resolver__setup_resolver
+    tests_test_parser_resolver_test_name_resolver_imports[test_name_resolver_imports]
+    tests_test_parser_resolver_test_name_resolver_imports -->|calls| codemapper_parser_adapter_PythonASTParser
+    tests_test_parser_resolver_test_name_resolver_imports -->|calls| pathlib_Path
+    tests_test_parser_resolver_test_name_resolver_imports -->|calls| pathlib_Path
+    tests_test_parser_resolver_test_name_resolver_imports -->|calls| codemapper_parser_resolver_ImportMapBuilder
+    tests_test_parser_resolver_test_name_resolver_imports -->|calls| codemapper_parser_resolver_NameResolver
+    tests_test_parser_resolver_test_name_resolver_inheritance[test_name_resolver_inheritance]
+    tests_test_parser_resolver_test_name_resolver_inheritance -->|calls| tests_test_parser_resolver__setup_resolver
+    tests_test_parser_resolver_test_name_resolver_attribute_resolution[test_name_resolver_attribute_resolution]
+    tests_test_parser_resolver_test_name_resolver_attribute_resolution -->|calls| tests_test_parser_resolver__setup_resolver
+    scripts_bundle_engine_bundle_engine[bundle_engine]
+    scripts_bundle_engine_bundle_engine -->|calls| pathlib_Path
+    scripts_bundle_engine_bundle_engine -->|calls| builtins_str
+    scripts_bundle_engine_bundle_engine -->|calls| builtins_print
+    PyInstaller___main___run[run]
+    scripts_bundle_engine_bundle_engine -->|calls| PyInstaller___main___run
+    scripts_bundle_engine_bundle_engine -->|calls| builtins_print
+    scripts_bundle_engine[bundle_engine]
+    scripts_bundle_engine -->|calls| scripts_bundle_engine_bundle_engine
+    tests_test_cm003_crossfile_test_cm003_crossfile_caller[test_cm003_crossfile_caller]
+    tests_test_cm003_crossfile_test_cm003_crossfile_caller -->|calls| codemapper_rules_builtin_cm003_unguarded_none_CM003UnguardedNoneRule
+    ast_parse[parse]
+    tests_test_cm003_crossfile_test_cm003_crossfile_caller -->|calls| ast_parse
+    tests_test_cm003_crossfile_test_cm003_crossfile_caller -->|calls| codemapper_core_models_Symbol
+    tests_test_cm003_crossfile_test_cm003_crossfile_caller -->|calls| pathlib_Path
+    tests_test_cm003_crossfile_test_cm003_crossfile_caller -->|calls| ast_parse
+    tests_test_cm003_crossfile_test_cm003_crossfile_caller -->|calls| builtins_next
+    ast_walk[walk]
+    tests_test_cm003_crossfile_test_cm003_crossfile_caller -->|calls| ast_walk
+    tests_test_cm003_crossfile_test_cm003_crossfile_caller -->|calls| builtins_isinstance
+    tests_test_cm003_crossfile_test_cm003_crossfile_caller -->|calls| codemapper_core_models_Symbol
+    tests_test_cm003_crossfile_test_cm003_crossfile_caller -->|calls| pathlib_Path
+    tests_test_cm003_crossfile_test_cm003_crossfile_caller -->|calls| codemapper_core_graph_GraphBuilder
+    tests_test_cm003_crossfile_test_cm003_crossfile_caller -->|calls| codemapper_rules_engine_RuleContext
+    codemapper_rules_engine_RuleConfig[RuleConfig]
+    tests_test_cm003_crossfile_test_cm003_crossfile_caller -->|calls| codemapper_rules_engine_RuleConfig
+    tests_test_cm003_crossfile_test_cm003_crossfile_caller -->|calls| builtins_len
+    tests_test_cm003_crossfile_test_cm003_crossfile_caller -->|calls| builtins_len
+    src_codemapper_config_settings_Config_to_dict[to_dict]
+    dataclasses_asdict[asdict]
+    src_codemapper_config_settings_Config_to_dict -->|calls| dataclasses_asdict
+    src_codemapper_config_settings_Config_load[load]
+    builtins_open[open]
+    src_codemapper_config_settings_Config_load -->|calls| builtins_open
+    src_codemapper_config_settings_CodeMapperConfigError[CodeMapperConfigError]
+    src_codemapper_config_settings_Config_load -->|calls| src_codemapper_config_settings_CodeMapperConfigError
+    builtins_tuple[tuple]
+    src_codemapper_config_settings_Config_load -->|calls| builtins_tuple
+    src_codemapper_config_settings_Config_load -->|calls| builtins_tuple
+    src_codemapper_config_settings_Config_load -->|calls| builtins_tuple
+    src_codemapper_config_settings_Config_load -->|calls| builtins_tuple
+    builtins_float[float]
+    src_codemapper_config_settings_Config_load -->|calls| builtins_float
+    src_codemapper_config_settings_Config[Config]
+    dataclasses_dataclass[dataclass]
+    src_codemapper_config_settings_Config -->|calls| dataclasses_dataclass
+    tests_test_cm003_dfa_test_cm003_dfa_aliasing[test_cm003_dfa_aliasing]
+    tests_test_cm003_dfa_test_cm003_dfa_aliasing -->|calls| codemapper_rules_builtin_cm003_unguarded_none_CM003UnguardedNoneRule
+    tests_test_cm003_dfa_test_cm003_dfa_aliasing -->|calls| ast_parse
+    tests_test_cm003_dfa_test_cm003_dfa_aliasing -->|calls| codemapper_core_models_Symbol
+    tests_test_cm003_dfa_test_cm003_dfa_aliasing -->|calls| pathlib_Path
+    tests_test_cm003_dfa_test_cm003_dfa_aliasing -->|calls| ast_parse
+    tests_test_cm003_dfa_test_cm003_dfa_aliasing -->|calls| codemapper_core_models_Symbol
+    tests_test_cm003_dfa_test_cm003_dfa_aliasing -->|calls| pathlib_Path
+    tests_test_cm003_dfa_test_cm003_dfa_aliasing -->|calls| codemapper_core_graph_GraphBuilder
+    tests_test_cm003_dfa_test_cm003_dfa_aliasing -->|calls| codemapper_rules_engine_RuleContext
+    tests_test_cm003_dfa_test_cm003_dfa_aliasing -->|calls| builtins_len
+    tests_test_cm003_dfa_test_cm003_dfa_branching_safe[test_cm003_dfa_branching_safe]
+    tests_test_cm003_dfa_test_cm003_dfa_branching_safe -->|calls| codemapper_rules_builtin_cm003_unguarded_none_CM003UnguardedNoneRule
+    tests_test_cm003_dfa_test_cm003_dfa_branching_safe -->|calls| ast_parse
+    tests_test_cm003_dfa_test_cm003_dfa_branching_safe -->|calls| codemapper_core_models_Symbol
+    tests_test_cm003_dfa_test_cm003_dfa_branching_safe -->|calls| pathlib_Path
+    tests_test_cm003_dfa_test_cm003_dfa_branching_safe -->|calls| ast_parse
+    tests_test_cm003_dfa_test_cm003_dfa_branching_safe -->|calls| codemapper_core_models_Symbol
+    tests_test_cm003_dfa_test_cm003_dfa_branching_safe -->|calls| pathlib_Path
+    tests_test_cm003_dfa_test_cm003_dfa_branching_safe -->|calls| codemapper_core_graph_GraphBuilder
+    tests_test_cm003_dfa_test_cm003_dfa_branching_safe -->|calls| codemapper_rules_engine_RuleContext
+    tests_test_cm003_dfa_test_cm003_dfa_branching_safe -->|calls| builtins_len
+    tests_test_cm003_dfa_test_cm003_dfa_branching_unsafe[test_cm003_dfa_branching_unsafe]
+    tests_test_cm003_dfa_test_cm003_dfa_branching_unsafe -->|calls| codemapper_rules_builtin_cm003_unguarded_none_CM003UnguardedNoneRule
+    tests_test_cm003_dfa_test_cm003_dfa_branching_unsafe -->|calls| ast_parse
+    tests_test_cm003_dfa_test_cm003_dfa_branching_unsafe -->|calls| codemapper_core_models_Symbol
+    tests_test_cm003_dfa_test_cm003_dfa_branching_unsafe -->|calls| pathlib_Path
+    tests_test_cm003_dfa_test_cm003_dfa_branching_unsafe -->|calls| ast_parse
+    tests_test_cm003_dfa_test_cm003_dfa_branching_unsafe -->|calls| codemapper_core_models_Symbol
+    tests_test_cm003_dfa_test_cm003_dfa_branching_unsafe -->|calls| pathlib_Path
+    tests_test_cm003_dfa_test_cm003_dfa_branching_unsafe -->|calls| codemapper_core_graph_GraphBuilder
+    tests_test_cm003_dfa_test_cm003_dfa_branching_unsafe -->|calls| codemapper_rules_engine_RuleContext
+    tests_test_cm003_dfa_test_cm003_dfa_branching_unsafe -->|calls| builtins_len
+    tests_test_cm003_dfa_test_cm003_dfa_assert_safe[test_cm003_dfa_assert_safe]
+    tests_test_cm003_dfa_test_cm003_dfa_assert_safe -->|calls| codemapper_rules_builtin_cm003_unguarded_none_CM003UnguardedNoneRule
+    tests_test_cm003_dfa_test_cm003_dfa_assert_safe -->|calls| ast_parse
+    tests_test_cm003_dfa_test_cm003_dfa_assert_safe -->|calls| codemapper_core_models_Symbol
+    tests_test_cm003_dfa_test_cm003_dfa_assert_safe -->|calls| pathlib_Path
+    tests_test_cm003_dfa_test_cm003_dfa_assert_safe -->|calls| ast_parse
+    tests_test_cm003_dfa_test_cm003_dfa_assert_safe -->|calls| codemapper_core_models_Symbol
+    tests_test_cm003_dfa_test_cm003_dfa_assert_safe -->|calls| pathlib_Path
+    tests_test_cm003_dfa_test_cm003_dfa_assert_safe -->|calls| codemapper_core_graph_GraphBuilder
+    tests_test_cm003_dfa_test_cm003_dfa_assert_safe -->|calls| codemapper_rules_engine_RuleContext
+    tests_test_cm003_dfa_test_cm003_dfa_assert_safe -->|calls| builtins_len
+    src_codemapper_core_engine[engine]
+    codemapper_core_logger_get_logger[get_logger]
+    src_codemapper_core_engine -->|calls| codemapper_core_logger_get_logger
+    src_codemapper_core_engine_CodeMapperEngine___init__[__init__]
+    codemapper_config_settings_Config[Config]
+    src_codemapper_core_engine_CodeMapperEngine___init__ -->|calls| codemapper_config_settings_Config
+    src_codemapper_core_engine_CodeMapperEngine___init__ -->|calls| codemapper_core_utils_PathResolver
+    builtins_min[min]
+    src_codemapper_core_engine_CodeMapperEngine___init__ -->|calls| builtins_min
+    src_codemapper_core_engine_CodeMapperEngine___init__ -->|calls| codemapper_rules_engine_RuleEngine
+    src_codemapper_core_engine_CodeMapperEngine_parser[parser]
+    src_codemapper_core_engine_CodeMapperEngine_parser -->|calls| codemapper_parser_cache_CachingParser
+    src_codemapper_core_engine_CodeMapperEngine_parser -->|calls| codemapper_parser_adapter_PythonASTParser
+    src_codemapper_core_engine_CodeMapperEngine__discover_files[_discover_files]
+    builtins_list[list]
+    src_codemapper_core_engine_CodeMapperEngine__discover_files -->|calls| builtins_list
+    src_codemapper_core_engine_CodeMapperEngine__discover_files -->|calls| builtins_str
+    src_codemapper_core_engine_CodeMapperEngine__discover_files -->|calls| builtins_str
+    src_codemapper_core_engine_CodeMapperEngine__parse_worker[_parse_worker]
+    src_codemapper_core_engine_CodeMapperEngine__parse_worker -->|calls| codemapper_parser_cache_CachingParser
+    src_codemapper_core_engine_CodeMapperEngine__parse_worker -->|calls| codemapper_parser_adapter_PythonASTParser
+    src_codemapper_core_engine_CodeMapperEngine_run[run]
+    src_codemapper_core_engine_CodeMapperEngine_run -->|calls| src_codemapper_core_engine_CodeMapperEngine__discover_files
+    src_codemapper_core_engine_CodeMapperEngine_run -->|calls| builtins_len
+    src_codemapper_core_engine_CodeMapperEngine_run -->|calls| builtins_set
+    src_codemapper_core_engine_CodeMapperEngine_run -->|calls| codemapper_parser_cache_TransitiveCacheInvalidator
+    src_codemapper_core_engine_CodeMapperEngine_run -->|calls| builtins_len
+    src_codemapper_core_engine_CodeMapperEngine_run -->|calls| builtins_list
+    src_codemapper_core_engine_CodeMapperEngine_run -->|calls| builtins_set
+    src_codemapper_core_engine_CodeMapperEngine_run -->|calls| builtins_len
+    concurrent_futures_ProcessPoolExecutor[ProcessPoolExecutor]
+    src_codemapper_core_engine_CodeMapperEngine_run -->|calls| concurrent_futures_ProcessPoolExecutor
+    concurrent_futures_as_completed[as_completed]
+    src_codemapper_core_engine_CodeMapperEngine_run -->|calls| concurrent_futures_as_completed
+    src_codemapper_core_engine_CodeMapperEngine_run -->|calls| codemapper_core_models_ParseResult
+    codemapper_core_models_ParseError[ParseError]
+    src_codemapper_core_engine_CodeMapperEngine_run -->|calls| codemapper_core_models_ParseError
+    src_codemapper_core_engine_CodeMapperEngine_run -->|calls| codemapper_core_models_ParseResult
+    src_codemapper_core_engine_CodeMapperEngine_run -->|calls| codemapper_core_models_ParseError
+    src_codemapper_core_engine_CodeMapperEngine_run -->|calls| builtins_str
+    src_codemapper_core_engine_CodeMapperEngine_run -->|calls| codemapper_parser_resolver_ImportMapBuilder
+    src_codemapper_core_engine_CodeMapperEngine_run -->|calls| codemapper_parser_resolver_NameResolver
+    src_codemapper_core_engine_CodeMapperEngine_run -->|calls| codemapper_core_graph_GraphBuilder
+    src_codemapper_core_engine_CodeMapperEngine_run -->|calls| builtins_isinstance
+    codemapper_core_models_RuleFailure[RuleFailure]
+    src_codemapper_core_engine_CodeMapperEngine_run -->|calls| codemapper_core_models_RuleFailure
+    src_codemapper_core_engine_CodeMapperEngine_run -->|calls| codemapper_rules_external_QualityToolRunner
+    codemapper_core_models_AnalysisReport[AnalysisReport]
+    src_codemapper_core_engine_CodeMapperEngine_run -->|calls| codemapper_core_models_AnalysisReport
+    src_codemapper_core_engine_CodeMapperEngine_run -->|calls| builtins_len
+    builtins_max[max]
+    src_codemapper_core_engine_CodeMapperEngine_run -->|calls| builtins_max
+    src_codemapper_core_engine_CodeMapperEngine_run -->|calls| builtins_len
+    src_codemapper_core_engine_CodeMapperEngine_run -->|calls| builtins_max
+    src_codemapper_core_engine_CodeMapperEngine_run -->|calls| codemapper_reporters_mermaid_MermaidGenerator
+    codemapper_core_models_LLMFailure[LLMFailure]
+    src_codemapper_core_engine_CodeMapperEngine_run -->|calls| codemapper_core_models_LLMFailure
+    src_codemapper_core_engine_CodeMapperEngine_run -->|calls| builtins_str
+    gui_node_modules_katex_src_metrics_extract_tfms_find_font_path[find_font_path]
+    subprocess_check_output[check_output]
+    gui_node_modules_katex_src_metrics_extract_tfms_find_font_path -->|calls| subprocess_check_output
+    builtins_RuntimeError[RuntimeError]
+    gui_node_modules_katex_src_metrics_extract_tfms_find_font_path -->|calls| builtins_RuntimeError
+    gui_node_modules_katex_src_metrics_extract_tfms_find_font_path -->|calls| builtins_RuntimeError
+    builtins_str_strip[strip]
+    gui_node_modules_katex_src_metrics_extract_tfms_find_font_path -->|calls| builtins_str_strip
+    gui_node_modules_katex_src_metrics_extract_tfms_main[main]
+    json_load[load]
+    gui_node_modules_katex_src_metrics_extract_tfms_main -->|calls| json_load
+    builtins_str_split[split]
+    gui_node_modules_katex_src_metrics_extract_tfms_main -->|calls| builtins_str_split
+    gui_node_modules_katex_src_metrics_extract_tfms_main -->|calls| gui_node_modules_katex_src_metrics_extract_tfms_find_font_path
+    gui_node_modules_katex_src_metrics_parse_tfm_read_tfm_file[read_tfm_file]
+    gui_node_modules_katex_src_metrics_extract_tfms_main -->|calls| gui_node_modules_katex_src_metrics_parse_tfm_read_tfm_file
+    collections_defaultdict[defaultdict]
+    gui_node_modules_katex_src_metrics_extract_tfms_main -->|calls| collections_defaultdict
+    builtins_int[int]
+    gui_node_modules_katex_src_metrics_extract_tfms_main -->|calls| builtins_int
+    gui_node_modules_katex_src_metrics_extract_tfms_main -->|calls| builtins_int
+    gui_node_modules_katex_src_metrics_extract_tfms_main -->|calls| builtins_float
+    builtins_round[round]
+    gui_node_modules_katex_src_metrics_extract_tfms_main -->|calls| builtins_round
+    gui_node_modules_katex_src_metrics_extract_tfms_main -->|calls| builtins_round
+    gui_node_modules_katex_src_metrics_extract_tfms_main -->|calls| builtins_round
+    gui_node_modules_katex_src_metrics_extract_tfms_main -->|calls| builtins_round
+    gui_node_modules_katex_src_metrics_extract_tfms_main -->|calls| builtins_round
+    _io_TextIOWrapper_write[write]
+    gui_node_modules_katex_src_metrics_extract_tfms_main -->|calls| _io_TextIOWrapper_write
+    json_dumps[dumps]
+    gui_node_modules_katex_src_metrics_extract_tfms_main -->|calls| json_dumps
+    gui_node_modules_katex_src_metrics_extract_tfms[extract_tfms]
+    gui_node_modules_katex_src_metrics_extract_tfms -->|calls| gui_node_modules_katex_src_metrics_extract_tfms_main
+    gui_node_modules_katex_src_metrics_format_json[format_json]
+    gui_node_modules_katex_src_metrics_format_json -->|calls| builtins_len
+    builtins_list_append[append]
+    gui_node_modules_katex_src_metrics_format_json -->|calls| builtins_list_append
+    gui_node_modules_katex_src_metrics_format_json -->|calls| json_load
+    gui_node_modules_katex_src_metrics_format_json -->|calls| _io_TextIOWrapper_write
+    gui_node_modules_katex_src_metrics_format_json -->|calls| builtins_sorted
+    gui_node_modules_katex_src_metrics_format_json -->|calls| _io_TextIOWrapper_write
+    gui_node_modules_katex_src_metrics_format_json -->|calls| json_dumps
+    gui_node_modules_katex_src_metrics_format_json -->|calls| builtins_sorted
+    gui_node_modules_katex_src_metrics_format_json -->|calls| _io_TextIOWrapper_write
+    gui_node_modules_katex_src_metrics_format_json -->|calls| json_dumps
+    gui_node_modules_katex_src_metrics_format_json -->|calls| _io_TextIOWrapper_write
+    gui_node_modules_katex_src_metrics_format_json -->|calls| json_dumps
+    gui_node_modules_katex_src_metrics_format_json -->|calls| _io_TextIOWrapper_write
+    src_codemapper_core_logger_guarded_trace_wrapper[wrapper]
+    builtins_getattr[getattr]
+    src_codemapper_core_logger_guarded_trace_wrapper -->|calls| builtins_getattr
+    src_codemapper_core_logger_get_logger[get_logger]
+    typing_cast[cast]
+    src_codemapper_core_logger_get_logger -->|calls| typing_cast
+    src_codemapper_core_utils_serialize_ast_node[serialize_ast_node]
+    src_codemapper_core_utils_serialize_ast_node -->|calls| builtins_isinstance
+    src_codemapper_core_utils_deserialize_ast_node[deserialize_ast_node]
+    src_codemapper_core_utils_deserialize_ast_node -->|calls| builtins_isinstance
+    src_codemapper_core_utils_deserialize_ast_node -->|calls| builtins_isinstance
+    src_codemapper_core_utils_PathResolver_get_module_name[get_module_name]
+    src_codemapper_core_utils_PathResolver_get_module_name -->|calls| builtins_list
+    src_codemapper_core_utils_PathResolver_get_file_path[get_file_path]
+    src_codemapper_core_utils_PathResolver_get_file_path -->|calls| pathlib_Path
+    src_codemapper_core_utils_PathResolver_get_file_path -->|calls| builtins_str
+    src_codemapper_core_utils_PathResolver_get_file_path -->|calls| builtins_str
+    src_codemapper_core_utils_PathResolver_get_file_path -->|calls| pathlib_Path
+    src_codemapper_core_utils_PathResolver_get_file_path -->|calls| builtins_str
+    src_codemapper_core_utils_PathResolver_get_file_path -->|calls| builtins_str
+    src_codemapper_llm_sandbox[sandbox]
+    src_codemapper_llm_sandbox -->|calls| codemapper_core_logger_get_logger
+    src_codemapper_llm_sandbox_run_tests_sandboxed[run_tests_sandboxed]
+    src_codemapper_llm_sandbox_run_tests_sandboxed -->|calls| builtins_str
+    src_codemapper_llm_sandbox_run_tests_sandboxed -->|calls| builtins_str
+    src_codemapper_llm_sandbox_TestResult_from_pytest_output[from_pytest_output]
+    src_codemapper_llm_sandbox_run_tests_sandboxed -->|calls| src_codemapper_llm_sandbox_TestResult_from_pytest_output
+    src_codemapper_llm_sandbox_run_tests_sandboxed -->|calls| builtins_str
+    src_codemapper_llm_sandbox_run_tests_sandboxed -->|calls| builtins_str
+    src_codemapper_llm_sandbox_run_tests_sandboxed -->|calls| builtins_str
+    src_codemapper_llm_sandbox_run_tests_sandboxed -->|calls| builtins_str
+    src_codemapper_llm_sandbox_run_tests_sandboxed -->|calls| src_codemapper_llm_sandbox_TestResult_from_pytest_output
+    src_codemapper_llm_sandbox_TestResult[TestResult]
+    src_codemapper_llm_sandbox_run_tests_sandboxed -->|calls| src_codemapper_llm_sandbox_TestResult
+    gui_node_modules_katex_src_metrics_parse_tfm_TfmFile___init__[__init__]
+    gui_node_modules_katex_src_metrics_parse_tfm_LigKernProgram[LigKernProgram]
+    gui_node_modules_katex_src_metrics_parse_tfm_TfmFile___init__ -->|calls| gui_node_modules_katex_src_metrics_parse_tfm_LigKernProgram
+    gui_node_modules_katex_src_metrics_parse_tfm_TfmFile_get_char_metrics[get_char_metrics]
+    gui_node_modules_katex_src_metrics_parse_tfm_TfmFile_get_char_metrics -->|calls| builtins_RuntimeError
+    builtins_range[range]
+    gui_node_modules_katex_src_metrics_parse_tfm_TfmFile_get_char_metrics -->|calls| builtins_range
+    gui_node_modules_katex_src_metrics_parse_tfm_LigKernProgram_execute[execute]
+    gui_node_modules_katex_src_metrics_parse_tfm_TfmFile_get_char_metrics -->|calls| gui_node_modules_katex_src_metrics_parse_tfm_LigKernProgram_execute
+    gui_node_modules_katex_src_metrics_parse_tfm_TfmCharMetrics[TfmCharMetrics]
+    gui_node_modules_katex_src_metrics_parse_tfm_TfmFile_get_char_metrics -->|calls| gui_node_modules_katex_src_metrics_parse_tfm_TfmCharMetrics
+    gui_node_modules_katex_src_metrics_parse_tfm_TfmReader_read_byte[read_byte]
+    builtins_ord[ord]
+    gui_node_modules_katex_src_metrics_parse_tfm_TfmReader_read_byte -->|calls| builtins_ord
+    gui_node_modules_katex_src_metrics_parse_tfm_TfmReader_read_halfword[read_halfword]
+    gui_node_modules_katex_src_metrics_parse_tfm_TfmReader_read_halfword -->|calls| gui_node_modules_katex_src_metrics_parse_tfm_TfmReader_read_byte
+    gui_node_modules_katex_src_metrics_parse_tfm_TfmReader_read_halfword -->|calls| gui_node_modules_katex_src_metrics_parse_tfm_TfmReader_read_byte
+    gui_node_modules_katex_src_metrics_parse_tfm_TfmReader_read_word[read_word]
+    gui_node_modules_katex_src_metrics_parse_tfm_TfmReader_read_word -->|calls| gui_node_modules_katex_src_metrics_parse_tfm_TfmReader_read_byte
+    gui_node_modules_katex_src_metrics_parse_tfm_TfmReader_read_word -->|calls| gui_node_modules_katex_src_metrics_parse_tfm_TfmReader_read_byte
+    gui_node_modules_katex_src_metrics_parse_tfm_TfmReader_read_word -->|calls| gui_node_modules_katex_src_metrics_parse_tfm_TfmReader_read_byte
+    gui_node_modules_katex_src_metrics_parse_tfm_TfmReader_read_word -->|calls| gui_node_modules_katex_src_metrics_parse_tfm_TfmReader_read_byte
+    gui_node_modules_katex_src_metrics_parse_tfm_TfmReader_read_fixword[read_fixword]
+    gui_node_modules_katex_src_metrics_parse_tfm_TfmReader_read_fixword -->|calls| gui_node_modules_katex_src_metrics_parse_tfm_TfmReader_read_word
+    gui_node_modules_katex_src_metrics_parse_tfm_TfmReader_read_fixword -->|calls| builtins_float
+    gui_node_modules_katex_src_metrics_parse_tfm_TfmReader_read_bcpl[read_bcpl]
+    gui_node_modules_katex_src_metrics_parse_tfm_TfmReader_read_bcpl -->|calls| gui_node_modules_katex_src_metrics_parse_tfm_TfmReader_read_byte
+    gui_node_modules_katex_src_metrics_parse_tfm_read_tfm_file -->|calls| builtins_open
+    gui_node_modules_katex_src_metrics_parse_tfm_TfmReader[TfmReader]
+    gui_node_modules_katex_src_metrics_parse_tfm_read_tfm_file -->|calls| gui_node_modules_katex_src_metrics_parse_tfm_TfmReader
+    gui_node_modules_katex_src_metrics_parse_tfm_read_tfm_file -->|calls| gui_node_modules_katex_src_metrics_parse_tfm_TfmReader_read_halfword
+    gui_node_modules_katex_src_metrics_parse_tfm_read_tfm_file -->|calls| gui_node_modules_katex_src_metrics_parse_tfm_TfmReader_read_halfword
+    gui_node_modules_katex_src_metrics_parse_tfm_read_tfm_file -->|calls| gui_node_modules_katex_src_metrics_parse_tfm_TfmReader_read_halfword
+    gui_node_modules_katex_src_metrics_parse_tfm_read_tfm_file -->|calls| gui_node_modules_katex_src_metrics_parse_tfm_TfmReader_read_halfword
+    gui_node_modules_katex_src_metrics_parse_tfm_read_tfm_file -->|calls| gui_node_modules_katex_src_metrics_parse_tfm_TfmReader_read_halfword
+    gui_node_modules_katex_src_metrics_parse_tfm_read_tfm_file -->|calls| gui_node_modules_katex_src_metrics_parse_tfm_TfmReader_read_halfword
+    gui_node_modules_katex_src_metrics_parse_tfm_read_tfm_file -->|calls| gui_node_modules_katex_src_metrics_parse_tfm_TfmReader_read_halfword
+    gui_node_modules_katex_src_metrics_parse_tfm_read_tfm_file -->|calls| gui_node_modules_katex_src_metrics_parse_tfm_TfmReader_read_halfword
+    gui_node_modules_katex_src_metrics_parse_tfm_read_tfm_file -->|calls| gui_node_modules_katex_src_metrics_parse_tfm_TfmReader_read_halfword
+    gui_node_modules_katex_src_metrics_parse_tfm_read_tfm_file -->|calls| gui_node_modules_katex_src_metrics_parse_tfm_TfmReader_read_halfword
+    gui_node_modules_katex_src_metrics_parse_tfm_read_tfm_file -->|calls| gui_node_modules_katex_src_metrics_parse_tfm_TfmReader_read_halfword
+    gui_node_modules_katex_src_metrics_parse_tfm_read_tfm_file -->|calls| gui_node_modules_katex_src_metrics_parse_tfm_TfmReader_read_halfword
+    gui_node_modules_katex_src_metrics_parse_tfm_read_tfm_file -->|calls| gui_node_modules_katex_src_metrics_parse_tfm_TfmReader_read_word
+    gui_node_modules_katex_src_metrics_parse_tfm_read_tfm_file -->|calls| gui_node_modules_katex_src_metrics_parse_tfm_TfmReader_read_fixword
+    gui_node_modules_katex_src_metrics_parse_tfm_read_tfm_file -->|calls| gui_node_modules_katex_src_metrics_parse_tfm_TfmReader_read_bcpl
+    gui_node_modules_katex_src_metrics_parse_tfm_read_tfm_file -->|calls| gui_node_modules_katex_src_metrics_parse_tfm_TfmReader_read_bcpl
+    gui_node_modules_katex_src_metrics_parse_tfm_read_tfm_file -->|calls| builtins_range
+    gui_node_modules_katex_src_metrics_parse_tfm_read_tfm_file -->|calls| gui_node_modules_katex_src_metrics_parse_tfm_TfmReader_read_word
+    gui_node_modules_katex_src_metrics_parse_tfm_read_tfm_file -->|calls| builtins_range
+    gui_node_modules_katex_src_metrics_parse_tfm_read_tfm_file -->|calls| builtins_list_append
+    gui_node_modules_katex_src_metrics_parse_tfm_CharInfoWord[CharInfoWord]
+    gui_node_modules_katex_src_metrics_parse_tfm_read_tfm_file -->|calls| gui_node_modules_katex_src_metrics_parse_tfm_CharInfoWord
+    gui_node_modules_katex_src_metrics_parse_tfm_read_tfm_file -->|calls| gui_node_modules_katex_src_metrics_parse_tfm_TfmReader_read_word
+    gui_node_modules_katex_src_metrics_parse_tfm_read_tfm_file -->|calls| builtins_range
+    gui_node_modules_katex_src_metrics_parse_tfm_read_tfm_file -->|calls| builtins_list_append
+    gui_node_modules_katex_src_metrics_parse_tfm_read_tfm_file -->|calls| gui_node_modules_katex_src_metrics_parse_tfm_TfmReader_read_fixword
+    gui_node_modules_katex_src_metrics_parse_tfm_read_tfm_file -->|calls| builtins_range
+    gui_node_modules_katex_src_metrics_parse_tfm_read_tfm_file -->|calls| builtins_list_append
+    gui_node_modules_katex_src_metrics_parse_tfm_read_tfm_file -->|calls| gui_node_modules_katex_src_metrics_parse_tfm_TfmReader_read_fixword
+    gui_node_modules_katex_src_metrics_parse_tfm_read_tfm_file -->|calls| builtins_range
+    gui_node_modules_katex_src_metrics_parse_tfm_read_tfm_file -->|calls| builtins_list_append
+    gui_node_modules_katex_src_metrics_parse_tfm_read_tfm_file -->|calls| gui_node_modules_katex_src_metrics_parse_tfm_TfmReader_read_fixword
+    gui_node_modules_katex_src_metrics_parse_tfm_read_tfm_file -->|calls| builtins_range
+    gui_node_modules_katex_src_metrics_parse_tfm_read_tfm_file -->|calls| builtins_list_append
+    gui_node_modules_katex_src_metrics_parse_tfm_read_tfm_file -->|calls| gui_node_modules_katex_src_metrics_parse_tfm_TfmReader_read_fixword
+    gui_node_modules_katex_src_metrics_parse_tfm_read_tfm_file -->|calls| builtins_range
+    gui_node_modules_katex_src_metrics_parse_tfm_read_tfm_file -->|calls| gui_node_modules_katex_src_metrics_parse_tfm_TfmReader_read_byte
+    gui_node_modules_katex_src_metrics_parse_tfm_read_tfm_file -->|calls| gui_node_modules_katex_src_metrics_parse_tfm_TfmReader_read_byte
+    gui_node_modules_katex_src_metrics_parse_tfm_read_tfm_file -->|calls| gui_node_modules_katex_src_metrics_parse_tfm_TfmReader_read_byte
+    gui_node_modules_katex_src_metrics_parse_tfm_read_tfm_file -->|calls| gui_node_modules_katex_src_metrics_parse_tfm_TfmReader_read_byte
+    gui_node_modules_katex_src_metrics_parse_tfm_read_tfm_file -->|calls| builtins_list_append
+    gui_node_modules_katex_src_metrics_parse_tfm_read_tfm_file -->|calls| builtins_range
+    gui_node_modules_katex_src_metrics_parse_tfm_read_tfm_file -->|calls| builtins_list_append
+    gui_node_modules_katex_src_metrics_parse_tfm_read_tfm_file -->|calls| gui_node_modules_katex_src_metrics_parse_tfm_TfmReader_read_fixword
+    gui_node_modules_katex_src_metrics_parse_tfm_TfmFile[TfmFile]
+    gui_node_modules_katex_src_metrics_parse_tfm_read_tfm_file -->|calls| gui_node_modules_katex_src_metrics_parse_tfm_TfmFile
+    gui_node_modules_katex_src_metrics_extract_ttfs_main[main]
+    gui_node_modules_katex_src_metrics_extract_ttfs_main -->|calls| json_load
+    fontTools_ttLib_TTFont[TTFont]
+    gui_node_modules_katex_src_metrics_extract_ttfs_main -->|calls| fontTools_ttLib_TTFont
+    gui_node_modules_katex_src_metrics_extract_ttfs_main -->|calls| builtins_float
+    builtins_dict_get[get]
+    gui_node_modules_katex_src_metrics_extract_ttfs_main -->|calls| builtins_dict_get
+    gui_node_modules_katex_src_metrics_extract_ttfs_main -->|calls| builtins_ord
+    gui_node_modules_katex_src_metrics_extract_ttfs_main -->|calls| builtins_set
+    gui_node_modules_katex_src_metrics_extract_ttfs_main -->|calls| _io_TextIOWrapper_write
+    builtins_str_format[format]
+    gui_node_modules_katex_src_metrics_extract_ttfs_main -->|calls| builtins_str_format
+    gui_node_modules_katex_src_metrics_extract_ttfs_main -->|calls| builtins_len
+    gui_node_modules_katex_src_metrics_extract_ttfs_main -->|calls| _io_TextIOWrapper_write
+    gui_node_modules_katex_src_metrics_extract_ttfs_main -->|calls| builtins_str_format
+    builtins_str_join[join]
+    gui_node_modules_katex_src_metrics_extract_ttfs_main -->|calls| builtins_str_join
+    gui_node_modules_katex_src_metrics_extract_ttfs_main -->|calls| builtins_sorted
+    gui_node_modules_katex_src_metrics_extract_ttfs_main -->|calls| builtins_str
+    gui_node_modules_katex_src_metrics_extract_ttfs_main -->|calls| builtins_ord
+    gui_node_modules_katex_src_metrics_extract_ttfs_main -->|calls| builtins_str
+    gui_node_modules_katex_src_metrics_extract_ttfs_main -->|calls| _io_TextIOWrapper_write
+    gui_node_modules_katex_src_metrics_extract_ttfs_main -->|calls| json_dumps
+    gui_node_modules_katex_src_metrics_extract_ttfs[extract_ttfs]
+    gui_node_modules_katex_src_metrics_extract_ttfs -->|calls| gui_node_modules_katex_src_metrics_extract_ttfs_main
+    src_codemapper_parser_cache[cache]
+    src_codemapper_parser_cache -->|calls| codemapper_core_logger_get_logger
+    src_codemapper_parser_cache_AnalysisCache___init__[__init__]
+    src_codemapper_parser_cache_AnalysisCache___init__ -->|calls| builtins_str
+    src_codemapper_parser_cache_AnalysisCache__init_schema[_init_schema]
+    src_codemapper_parser_cache_AnalysisCache___init__ -->|calls| src_codemapper_parser_cache_AnalysisCache__init_schema
+    src_codemapper_parser_cache_AnalysisCache_get[get]
+    src_codemapper_parser_cache_AnalysisCache_get -->|calls| builtins_str
+    src_codemapper_parser_cache_AnalysisCache_store[store]
+    src_codemapper_parser_cache_AnalysisCache_store -->|calls| builtins_str
+    src_codemapper_parser_cache_AnalysisCache_get_all_cached_edges[get_all_cached_edges]
+    src_codemapper_parser_cache_AnalysisCache_get_all_cached_edges -->|calls| pathlib_Path
+    src_codemapper_parser_cache_TransitiveCacheInvalidator_load_from_cache[load_from_cache]
+    src_codemapper_parser_cache_TransitiveCacheInvalidator__get_or_add_node[_get_or_add_node]
+    src_codemapper_parser_cache_TransitiveCacheInvalidator_load_from_cache -->|calls| src_codemapper_parser_cache_TransitiveCacheInvalidator__get_or_add_node
+    src_codemapper_parser_cache_TransitiveCacheInvalidator_load_from_cache -->|calls| src_codemapper_parser_cache_TransitiveCacheInvalidator__get_or_add_node
+    src_codemapper_parser_cache_TransitiveCacheInvalidator_build_import_graph[build_import_graph]
+    src_codemapper_parser_cache_TransitiveCacheInvalidator_build_import_graph -->|calls| src_codemapper_parser_cache_TransitiveCacheInvalidator__get_or_add_node
+    src_codemapper_parser_cache_TransitiveCacheInvalidator_build_import_graph -->|calls| src_codemapper_parser_cache_TransitiveCacheInvalidator__get_or_add_node
+    src_codemapper_parser_cache_TransitiveCacheInvalidator_get_stale_files[get_stale_files]
+    src_codemapper_parser_cache_TransitiveCacheInvalidator_get_stale_files -->|calls| builtins_set
+    src_codemapper_parser_cache_CachingParser___init__[__init__]
+    src_codemapper_parser_cache_AnalysisCache[AnalysisCache]
+    src_codemapper_parser_cache_CachingParser___init__ -->|calls| src_codemapper_parser_cache_AnalysisCache
+    src_codemapper_parser_adapter[adapter]
+    src_codemapper_parser_adapter -->|calls| codemapper_core_logger_get_logger
+    src_codemapper_parser_adapter_PythonASTParser_parse_file[parse_file]
+    src_codemapper_parser_adapter_PythonASTParser_parse_file -->|calls| codemapper_core_models_ParseResult
+    src_codemapper_parser_adapter_PythonASTParser_parse_file -->|calls| codemapper_core_models_ParseError
+    src_codemapper_parser_adapter_PythonASTParser_parse_file -->|calls| builtins_str
+    src_codemapper_parser_adapter_PythonASTParser_parse_file -->|calls| codemapper_core_models_ParseResult
+    src_codemapper_parser_adapter_PythonASTParser_parse_file -->|calls| codemapper_core_models_ParseError
+    src_codemapper_parser_adapter_PythonASTParser_parse_file -->|calls| builtins_str
+    src_codemapper_parser_adapter_SymbolExtractor[SymbolExtractor]
+    src_codemapper_parser_adapter_PythonASTParser_parse_file -->|calls| src_codemapper_parser_adapter_SymbolExtractor
+    src_codemapper_parser_adapter_SymbolExtractor_extract[extract]
+    src_codemapper_parser_adapter_PythonASTParser_parse_file -->|calls| src_codemapper_parser_adapter_SymbolExtractor_extract
+    src_codemapper_parser_adapter_PythonASTParser_parse_file -->|calls| codemapper_core_models_Symbol
+    src_codemapper_parser_adapter_PythonASTParser_parse_file -->|calls| builtins_len
+    src_codemapper_parser_adapter_PythonASTParser_parse_file -->|calls| codemapper_core_models_ParseResult
+    src_codemapper_parser_adapter_PythonASTParser_parse_file -->|calls| builtins_tuple
+    src_codemapper_parser_adapter_PythonASTParser_parse_file -->|calls| builtins_tuple
+    src_codemapper_parser_adapter_SymbolExtractor_visit_ClassDef[visit_ClassDef]
+    src_codemapper_parser_adapter_SymbolExtractor_visit_ClassDef -->|calls| builtins_str
+    src_codemapper_parser_adapter_SymbolExtractor_visit_ClassDef -->|calls| codemapper_core_models_Symbol
+    src_codemapper_parser_adapter_SymbolExtractor_visit_ClassDef -->|calls| builtins_tuple
+    src_codemapper_parser_adapter_SymbolExtractor_visit_Call[visit_Call]
+    src_codemapper_parser_adapter_SymbolExtractor_visit_Call -->|calls| codemapper_core_models_RawEdge
+    src_codemapper_parser_adapter_SymbolExtractor_visit_Assign[visit_Assign]
+    src_codemapper_parser_adapter_SymbolExtractor_visit_Assign -->|calls| builtins_len
+    src_codemapper_parser_adapter_SymbolExtractor_visit_Assign -->|calls| builtins_isinstance
+    src_codemapper_parser_adapter_SymbolExtractor_visit_Assign -->|calls| codemapper_core_models_Symbol
+    src_codemapper_parser_adapter_SymbolExtractor_visit_Import[visit_Import]
+    src_codemapper_parser_adapter_SymbolExtractor_visit_Import -->|calls| codemapper_core_models_RawEdge
+    src_codemapper_parser_adapter_SymbolExtractor_visit_ImportFrom[visit_ImportFrom]
+    src_codemapper_parser_adapter_SymbolExtractor_visit_ImportFrom -->|calls| codemapper_core_models_RawEdge
+    src_codemapper_parser_adapter_SymbolExtractor_visit_FunctionDef[visit_FunctionDef]
+    src_codemapper_parser_adapter_SymbolExtractor_visit_FunctionDef -->|calls| builtins_len
+    codemapper_core_models_Parameter[Parameter]
+    src_codemapper_parser_adapter_SymbolExtractor_visit_FunctionDef -->|calls| codemapper_core_models_Parameter
+    src_codemapper_parser_adapter_SymbolExtractor_visit_FunctionDef -->|calls| codemapper_core_models_Symbol
+    src_codemapper_parser_adapter_SymbolExtractor_visit_FunctionDef -->|calls| builtins_tuple
+    src_codemapper_parser_adapter_SymbolExtractor_visit_AsyncFunctionDef[visit_AsyncFunctionDef]
+    src_codemapper_parser_adapter_SymbolExtractor_visit_AsyncFunctionDef -->|calls| src_codemapper_parser_adapter_SymbolExtractor_visit_FunctionDef
+    src_codemapper_cli[cli]
+    src_codemapper_cli -->|calls| codemapper_core_logger_get_logger
+    src_codemapper_cli_main[main]
+    argparse_ArgumentParser[ArgumentParser]
+    src_codemapper_cli_main -->|calls| argparse_ArgumentParser
+    argparse__ActionsContainer_add_argument[add_argument]
+    src_codemapper_cli_main -->|calls| argparse__ActionsContainer_add_argument
+    argparse_ArgumentParser_add_subparsers[add_subparsers]
+    src_codemapper_cli_main -->|calls| argparse_ArgumentParser_add_subparsers
+    src_codemapper_cli_main -->|calls| builtins_len
+    argparse_ArgumentParser_print_help[print_help]
+    src_codemapper_cli_main -->|calls| argparse_ArgumentParser_print_help
+    argparse_ArgumentParser_parse_args[parse_args]
+    src_codemapper_cli_main -->|calls| argparse_ArgumentParser_parse_args
+    codemapper_core_logger_setup_logging[setup_logging]
+    src_codemapper_cli_main -->|calls| codemapper_core_logger_setup_logging
+    src_codemapper_cli_main -->|calls| builtins_getattr
+    src_codemapper_cli_handle_scan[handle_scan]
+    src_codemapper_cli_main -->|calls| src_codemapper_cli_handle_scan
+    src_codemapper_cli_handle_diagram[handle_diagram]
+    src_codemapper_cli_main -->|calls| src_codemapper_cli_handle_diagram
+    src_codemapper_cli_handle_observe[handle_observe]
+    src_codemapper_cli_main -->|calls| src_codemapper_cli_handle_observe
+    src_codemapper_cli_handle_test_gen[handle_test_gen]
+    src_codemapper_cli_main -->|calls| src_codemapper_cli_handle_test_gen
+    src_codemapper_cli_handle_report[handle_report]
+    src_codemapper_cli_main -->|calls| src_codemapper_cli_handle_report
+    src_codemapper_cli_main -->|calls| argparse_ArgumentParser_print_help
+    src_codemapper_cli_main -->|calls| builtins_getattr
+    pathlib_Path_resolve[resolve]
+    src_codemapper_cli_handle_scan -->|calls| pathlib_Path_resolve
+    src_codemapper_cli_handle_scan -->|calls| pathlib_Path
+    src_codemapper_cli_handle_scan -->|calls| pathlib_Path_resolve
+    src_codemapper_cli_handle_scan -->|calls| pathlib_Path
+    src_codemapper_cli_handle_scan -->|calls| builtins_getattr
+    src_codemapper_cli_handle_scan_gui_log[gui_log]
+    src_codemapper_cli_handle_scan_gui_log -->|calls| builtins_print
+    src_codemapper_cli_handle_scan_gui_log -->|calls| json_dumps
+    src_codemapper_cli_handle_scan -->|calls| src_codemapper_cli_handle_scan_gui_log
+    src_codemapper_cli_handle_scan -->|calls| src_codemapper_config_settings_Config_load
+    src_codemapper_cli_handle_scan -->|calls| builtins_str
+    src_codemapper_cli_handle_scan -->|calls| codemapper_config_settings_Config
+    src_codemapper_cli_handle_scan -->|calls| src_codemapper_cli_handle_scan_gui_log
+    src_codemapper_cli_handle_scan -->|calls| builtins_str
+    src_codemapper_cli_handle_scan -->|calls| codemapper_core_engine_CodeMapperEngine
+    src_codemapper_cli_handle_scan -->|calls| src_codemapper_cli_handle_scan_gui_log
+    src_codemapper_cli_handle_scan -->|calls| builtins_len
+    src_codemapper_cli_handle_scan -->|calls| src_codemapper_cli_handle_scan_gui_log
+    src_codemapper_cli_handle_scan -->|calls| builtins_str
+    pathlib_Path_mkdir[mkdir]
+    src_codemapper_cli_handle_scan -->|calls| pathlib_Path_mkdir
+    src_codemapper_core_models_AnalysisReport_to_json[to_json]
+    src_codemapper_cli_handle_scan -->|calls| src_codemapper_core_models_AnalysisReport_to_json
+    codemapper_reporters_html_generate_html_report[generate_html_report]
+    src_codemapper_cli_handle_scan -->|calls| codemapper_reporters_html_generate_html_report
+    src_codemapper_cli_handle_scan -->|calls| codemapper_reporters_mermaid_MermaidGenerator
+    src_codemapper_cli_handle_scan -->|calls| src_codemapper_cli_handle_scan_gui_log
+    src_codemapper_cli_handle_diagram -->|calls| pathlib_Path_resolve
+    src_codemapper_cli_handle_diagram -->|calls| pathlib_Path
+    src_codemapper_cli_handle_diagram -->|calls| pathlib_Path_resolve
+    src_codemapper_cli_handle_diagram -->|calls| pathlib_Path
+    src_codemapper_cli_handle_diagram -->|calls| builtins_str
+    src_codemapper_cli_handle_diagram -->|calls| codemapper_core_engine_CodeMapperEngine
+    src_codemapper_cli_handle_diagram -->|calls| codemapper_reporters_mermaid_MermaidGenerator
+    src_codemapper_cli_handle_diagram -->|calls| pathlib_Path_mkdir
+    src_codemapper_cli_handle_observe -->|calls| pathlib_Path_resolve
+    src_codemapper_cli_handle_observe -->|calls| pathlib_Path
+    pathlib_Path_exists[exists]
+    src_codemapper_cli_handle_observe -->|calls| pathlib_Path_exists
+    src_codemapper_cli_handle_observe -->|calls| builtins_str
+    src_codemapper_cli_handle_observe -->|calls| codemapper_core_engine_CodeMapperEngine
+    src_codemapper_cli_handle_observe -->|calls| builtins_set
+    builtins_dict_keys[keys]
+    src_codemapper_cli_handle_observe -->|calls| builtins_dict_keys
+    src_codemapper_cli_handle_observe -->|calls| builtins_len
+    src_codemapper_cli_handle_observe -->|calls| codemapper_runtime_hook_install_hook
+    runpy_run_path[run_path]
+    src_codemapper_cli_handle_observe -->|calls| runpy_run_path
+    src_codemapper_cli_handle_observe -->|calls| builtins_str
+    src_codemapper_cli_handle_observe -->|calls| codemapper_runtime_hook_get_events
+    src_codemapper_cli_handle_observe -->|calls| pathlib_Path_resolve
+    src_codemapper_cli_handle_observe -->|calls| pathlib_Path
+    src_codemapper_cli_handle_observe -->|calls| builtins_open
+    src_codemapper_cli_handle_observe -->|calls| json_dumps
+    src_codemapper_cli_handle_observe -->|calls| builtins_len
+    src_codemapper_cli__async_handle_test_gen[_async_handle_test_gen]
+    src_codemapper_cli__async_handle_test_gen -->|calls| pathlib_Path_resolve
+    src_codemapper_cli__async_handle_test_gen -->|calls| pathlib_Path
+    src_codemapper_cli__async_handle_test_gen -->|calls| pathlib_Path_exists
+    pathlib_Path_is_dir[is_dir]
+    src_codemapper_cli__async_handle_test_gen -->|calls| pathlib_Path_is_dir
+    src_codemapper_cli__async_handle_test_gen -->|calls| builtins_str
+    src_codemapper_cli__async_handle_test_gen -->|calls| codemapper_core_engine_CodeMapperEngine
+    src_codemapper_cli__async_handle_test_gen -->|calls| codemapper_llm_agent_LogicChainExtractor
+    pathlib_Path_is_file[is_file]
+    src_codemapper_cli__async_handle_test_gen -->|calls| pathlib_Path_is_file
+    src_codemapper_cli__async_handle_test_gen -->|calls| builtins_any
+    src_codemapper_cli__async_handle_test_gen -->|calls| builtins_dict_get
+    os_getenv[getenv]
+    src_codemapper_cli__async_handle_test_gen -->|calls| os_getenv
+    src_codemapper_cli__async_handle_test_gen -->|calls| os_getenv
+    codemapper_llm_agent_UnifiedLLMClient[UnifiedLLMClient]
+    src_codemapper_cli__async_handle_test_gen -->|calls| codemapper_llm_agent_UnifiedLLMClient
+    src_codemapper_cli__async_handle_test_gen -->|calls| codemapper_llm_agent_ContextBundleGenerator
+    src_codemapper_cli__async_handle_test_gen -->|calls| codemapper_llm_agent_TestGenerationAgent
+    asyncio_runners_run[run]
+    src_codemapper_cli_handle_test_gen -->|calls| asyncio_runners_run
+    src_codemapper_cli_handle_test_gen -->|calls| src_codemapper_cli__async_handle_test_gen
+    src_codemapper_cli_handle_report -->|calls| pathlib_Path_resolve
+    src_codemapper_cli_handle_report -->|calls| pathlib_Path
+    src_codemapper_cli_handle_report -->|calls| pathlib_Path_exists
+    sys_exit[exit]
+    src_codemapper_cli -->|calls| sys_exit
+    src_codemapper_cli -->|calls| src_codemapper_cli_main
+    src_codemapper_llm_agent[agent]
+    src_codemapper_llm_agent -->|calls| codemapper_core_logger_get_logger
+    src_codemapper_llm_agent_UnifiedLLMClient___init__[__init__]
+    src_codemapper_llm_agent_UnifiedLLMClient__get_default_api_key[_get_default_api_key]
+    src_codemapper_llm_agent_UnifiedLLMClient___init__ -->|calls| src_codemapper_llm_agent_UnifiedLLMClient__get_default_api_key
+    src_codemapper_llm_agent_UnifiedLLMClient_generate[generate]
+    src_codemapper_llm_agent_UnifiedLLMClient__generate_sync[_generate_sync]
+    src_codemapper_llm_agent_UnifiedLLMClient_generate -->|calls| src_codemapper_llm_agent_UnifiedLLMClient__generate_sync
+    src_codemapper_llm_agent_UnifiedLLMClient__call_openai_compatible[_call_openai_compatible]
+    src_codemapper_llm_agent_UnifiedLLMClient__generate_sync -->|calls| src_codemapper_llm_agent_UnifiedLLMClient__call_openai_compatible
+    src_codemapper_llm_agent_UnifiedLLMClient__generate_sync -->|calls| src_codemapper_llm_agent_UnifiedLLMClient__call_openai_compatible
+    src_codemapper_llm_agent_UnifiedLLMClient__call_google[_call_google]
+    src_codemapper_llm_agent_UnifiedLLMClient__generate_sync -->|calls| src_codemapper_llm_agent_UnifiedLLMClient__call_google
+    src_codemapper_llm_agent_UnifiedLLMClient__call_ollama[_call_ollama]
+    src_codemapper_llm_agent_UnifiedLLMClient__generate_sync -->|calls| src_codemapper_llm_agent_UnifiedLLMClient__call_ollama
+    builtins_ValueError[ValueError]
+    src_codemapper_llm_agent_UnifiedLLMClient__generate_sync -->|calls| builtins_ValueError
+    src_codemapper_llm_agent_UnifiedLLMClient__call_openai_compatible -->|calls| typing_cast
+    src_codemapper_llm_agent_UnifiedLLMClient__call_openai_compatible -->|calls| builtins_str
+    src_codemapper_llm_agent_UnifiedLLMClient__call_google -->|calls| typing_cast
+    src_codemapper_llm_agent_UnifiedLLMClient__call_google -->|calls| builtins_str
+    src_codemapper_llm_agent_UnifiedLLMClient__call_ollama -->|calls| typing_cast
+    src_codemapper_llm_agent_UnifiedLLMClient__call_ollama -->|calls| builtins_str
+    src_codemapper_llm_agent_LogicChainExtractor_extract_chains[extract_chains]
+    src_codemapper_llm_agent_LogicChainExtractor_extract_chains -->|calls| builtins_float
+    src_codemapper_llm_agent_LogicChainExtractor_extract_chains -->|calls| builtins_len
+    src_codemapper_llm_agent_LogicChain[LogicChain]
+    src_codemapper_llm_agent_LogicChainExtractor_extract_chains -->|calls| src_codemapper_llm_agent_LogicChain
+    src_codemapper_llm_agent_LogicChainExtractor_extract_chains -->|calls| builtins_list
+    src_codemapper_llm_agent_ContextBundleGenerator__read_lines[_read_lines]
+    src_codemapper_llm_agent_ContextBundleGenerator__read_lines -->|calls| builtins_open
+    src_codemapper_llm_agent_ContextBundleGenerator__get_source_range[_get_source_range]
+    src_codemapper_llm_agent_ContextBundleGenerator__get_source_range -->|calls| src_codemapper_llm_agent_ContextBundleGenerator__read_lines
+    src_codemapper_llm_agent_ContextBundleGenerator__get_source_range -->|calls| builtins_max
+    src_codemapper_llm_agent_ContextBundleGenerator__get_source_range -->|calls| builtins_min
+    src_codemapper_llm_agent_ContextBundleGenerator__get_source_range -->|calls| builtins_len
+    src_codemapper_llm_agent_ContextBundleGenerator_generate[generate]
+    src_codemapper_llm_agent_ContextBundleGenerator_generate -->|calls| src_codemapper_llm_agent_ContextBundleGenerator__get_source_range
+    src_codemapper_llm_agent_TestGenerationAgent_generate_tests[generate_tests]
+    src_codemapper_llm_agent_TestGenerationAgent__build_prompt[_build_prompt]
+    src_codemapper_llm_agent_TestGenerationAgent_generate_tests -->|calls| src_codemapper_llm_agent_TestGenerationAgent__build_prompt
+    src_codemapper_llm_agent_TestGenerationAgent_generate_tests -->|calls| builtins_range
+    src_codemapper_llm_agent_TestGenerationAgent__extract_python_code[_extract_python_code]
+    src_codemapper_llm_agent_TestGenerationAgent_generate_tests -->|calls| src_codemapper_llm_agent_TestGenerationAgent__extract_python_code
+    src_codemapper_llm_agent_TestGenerationAgent__validate_in_sandbox[_validate_in_sandbox]
+    src_codemapper_llm_agent_TestGenerationAgent_generate_tests -->|calls| src_codemapper_llm_agent_TestGenerationAgent__validate_in_sandbox
+    src_codemapper_llm_agent_TestGenerationAgent__build_refinement_prompt[_build_refinement_prompt]
+    src_codemapper_llm_agent_TestGenerationAgent_generate_tests -->|calls| src_codemapper_llm_agent_TestGenerationAgent__build_refinement_prompt
+    src_codemapper_llm_agent_TestGenerationAgent__validate_in_sandbox -->|calls| builtins_open
+    src_codemapper_llm_agent_TestGenerationAgent__validate_in_sandbox -->|calls| codemapper_llm_sandbox_run_tests_sandboxed
+    src_codemapper_llm_agent_TestGenerationAgent__validate_in_sandbox -->|calls| builtins_str
+    src_codemapper_reporters_html[html]
+    src_codemapper_reporters_html -->|calls| codemapper_core_logger_get_logger
+    src_codemapper_reporters_html_generate_html_report[generate_html_report]
+    builtins_reversed[reversed]
+    src_codemapper_reporters_html_generate_html_report -->|calls| builtins_reversed
+    src_codemapper_reporters_html_generate_html_report -->|calls| builtins_any
+    src_codemapper_reporters_html_generate_html_report -->|calls| builtins_len
+    src_codemapper_reporters_html_generate_html_report -->|calls| builtins_str
+    src_codemapper_reporters_html_generate_html_report -->|calls| builtins_open
+    src_codemapper_reporters_html_generate_html_report -->|calls| builtins_open
+    src_codemapper_reporters_html_generate_html_report -->|calls| builtins_str
+    src_codemapper_parser_resolver[resolver]
+    src_codemapper_parser_resolver -->|calls| codemapper_core_logger_get_logger
+    src_codemapper_parser_resolver_NameResolver___init__[__init__]
+    src_codemapper_parser_resolver_ResolverCache[ResolverCache]
+    src_codemapper_parser_resolver_NameResolver___init__ -->|calls| src_codemapper_parser_resolver_ResolverCache
+    src_codemapper_parser_resolver_NameResolver_resolve_call[resolve_call]
+    src_codemapper_parser_resolver_NameResolver__resolve_call_inner[_resolve_call_inner]
+    src_codemapper_parser_resolver_NameResolver_resolve_call -->|calls| src_codemapper_parser_resolver_NameResolver__resolve_call_inner
+    src_codemapper_parser_resolver_NameResolver__resolve_call_inner -->|calls| builtins_isinstance
+    src_codemapper_parser_resolver_NameResolver__resolve_bare_name[_resolve_bare_name]
+    src_codemapper_parser_resolver_NameResolver__resolve_call_inner -->|calls| src_codemapper_parser_resolver_NameResolver__resolve_bare_name
+    src_codemapper_parser_resolver_NameResolver__resolve_call_inner -->|calls| builtins_isinstance
+    src_codemapper_parser_resolver_NameResolver__resolve_attribute_call[_resolve_attribute_call]
+    src_codemapper_parser_resolver_NameResolver__resolve_call_inner -->|calls| src_codemapper_parser_resolver_NameResolver__resolve_attribute_call
+    src_codemapper_parser_resolver_NameResolver__get_module_for_scope[_get_module_for_scope]
+    src_codemapper_parser_resolver_NameResolver__resolve_bare_name -->|calls| src_codemapper_parser_resolver_NameResolver__get_module_for_scope
+    src_codemapper_parser_resolver_NameResolver__resolve_bare_name -->|calls| builtins_range
+    src_codemapper_parser_resolver_NameResolver__resolve_bare_name -->|calls| builtins_len
+    builtins_hasattr[hasattr]
+    src_codemapper_parser_resolver_NameResolver__resolve_bare_name -->|calls| builtins_hasattr
+    src_codemapper_parser_resolver_NameResolver__resolve_attribute_call -->|calls| builtins_isinstance
+    src_codemapper_parser_resolver_NameResolver__find_containing_class[_find_containing_class]
+    src_codemapper_parser_resolver_NameResolver__resolve_attribute_call -->|calls| src_codemapper_parser_resolver_NameResolver__find_containing_class
+    src_codemapper_parser_resolver_NameResolver__resolve_method_on_class[_resolve_method_on_class]
+    src_codemapper_parser_resolver_NameResolver__resolve_attribute_call -->|calls| src_codemapper_parser_resolver_NameResolver__resolve_method_on_class
+    src_codemapper_parser_resolver_NameResolver__resolve_expression[_resolve_expression]
+    src_codemapper_parser_resolver_NameResolver__resolve_attribute_call -->|calls| src_codemapper_parser_resolver_NameResolver__resolve_expression
+    src_codemapper_parser_resolver_NameResolver__resolve_attribute_call -->|calls| src_codemapper_parser_resolver_NameResolver__resolve_bare_name
+    src_codemapper_parser_resolver_NameResolver__resolve_attribute_call -->|calls| src_codemapper_parser_resolver_NameResolver__resolve_method_on_class
+    src_codemapper_parser_resolver_NameResolver__infer_local_type[_infer_local_type]
+    src_codemapper_parser_resolver_NameResolver__resolve_attribute_call -->|calls| src_codemapper_parser_resolver_NameResolver__infer_local_type
+    src_codemapper_parser_resolver_NameResolver__resolve_attribute_call -->|calls| src_codemapper_parser_resolver_NameResolver__resolve_method_on_class
+    src_codemapper_parser_resolver_NameResolver__astroid_infer_attribute[_astroid_infer_attribute]
+    src_codemapper_parser_resolver_NameResolver__resolve_attribute_call -->|calls| src_codemapper_parser_resolver_NameResolver__astroid_infer_attribute
+    src_codemapper_parser_resolver_NameResolver__infer_local_type -->|calls| builtins_isinstance
+    src_codemapper_parser_resolver_NameResolver__infer_local_type -->|calls| builtins_isinstance
+    src_codemapper_parser_resolver_NameResolver__infer_local_type -->|calls| builtins_isinstance
+    src_codemapper_parser_resolver_NameResolver__infer_local_type -->|calls| src_codemapper_parser_resolver_NameResolver__resolve_expression
+    src_codemapper_parser_resolver_NameResolver__infer_local_type -->|calls| src_codemapper_parser_resolver_NameResolver__resolve_bare_name
+    src_codemapper_parser_resolver_NameResolver__find_containing_class -->|calls| builtins_range
+    src_codemapper_parser_resolver_NameResolver__find_containing_class -->|calls| builtins_len
+    src_codemapper_parser_resolver_NameResolver__resolve_method_on_class -->|calls| src_codemapper_parser_resolver_NameResolver__get_module_for_scope
+    src_codemapper_parser_resolver_NameResolver__resolve_method_on_class -->|calls| src_codemapper_parser_resolver_NameResolver__resolve_bare_name
+    src_codemapper_parser_resolver_NameResolver__resolve_method_on_class -->|calls| src_codemapper_parser_resolver_NameResolver__resolve_method_on_class
+    src_codemapper_parser_resolver_NameResolver__astroid_infer_attribute -->|calls| src_codemapper_parser_resolver_NameResolver__get_module_for_scope
+    src_codemapper_parser_resolver_NameResolver__astroid_infer_attribute -->|calls| builtins_str
+    src_codemapper_parser_resolver_NameResolver__find_astroid_node[_find_astroid_node]
+    src_codemapper_parser_resolver_NameResolver__astroid_infer_attribute -->|calls| src_codemapper_parser_resolver_NameResolver__find_astroid_node
+    src_codemapper_parser_resolver_NameResolver__astroid_infer_attribute -->|calls| builtins_hasattr
+    src_codemapper_parser_resolver_NameResolver__astroid_infer_attribute -->|calls| builtins_hasattr
+    src_codemapper_parser_resolver_NameResolver__normalize_astroid_qname[_normalize_astroid_qname]
+    src_codemapper_parser_resolver_NameResolver__astroid_infer_attribute -->|calls| src_codemapper_parser_resolver_NameResolver__normalize_astroid_qname
+    src_codemapper_parser_resolver_NameResolver__astroid_infer_attribute -->|calls| builtins_isinstance
+    src_codemapper_parser_resolver_NameResolver__find_astroid_node -->|calls| builtins_isinstance
+    src_codemapper_parser_resolver_NameResolver__find_astroid_node -->|calls| builtins_isinstance
+    src_codemapper_parser_resolver_NameResolver__find_astroid_node -->|calls| builtins_isinstance
+    src_codemapper_parser_resolver_NameResolver__find_astroid_node -->|calls| builtins_isinstance
+    src_codemapper_parser_resolver_NameResolver__find_astroid_node -->|calls| builtins_isinstance
+    src_codemapper_parser_resolver_NameResolver__find_astroid_node -->|calls| builtins_isinstance
+    src_codemapper_parser_resolver_NameResolver__find_astroid_node -->|calls| builtins_hasattr
+    src_codemapper_parser_resolver_NameResolver__get_module_for_scope -->|calls| builtins_range
+    src_codemapper_parser_resolver_NameResolver__get_module_for_scope -->|calls| builtins_len
+    src_codemapper_parser_resolver_ImportMapBuilder_build[build]
+    src_codemapper_parser_resolver_ImportMapBuilder_build -->|calls| builtins_next
+    builtins_dict[dict]
+    src_codemapper_parser_resolver_ImportMapBuilder_build -->|calls| builtins_dict
+    src_codemapper_parser_resolver_ImportMapBuilder__resolve_relative_import[_resolve_relative_import]
+    src_codemapper_parser_resolver_ImportMapBuilder_build -->|calls| src_codemapper_parser_resolver_ImportMapBuilder__resolve_relative_import
+    src_codemapper_parser_resolver_ImportMapBuilder__resolve_relative_import -->|calls| builtins_max
+    src_codemapper_parser_resolver_ImportMapBuilder__resolve_relative_import -->|calls| builtins_len
+    src_codemapper_core_graph_CodeGraph_get_callers[get_callers]
+    builtins_frozenset[frozenset]
+    src_codemapper_core_graph_CodeGraph_get_callers -->|calls| builtins_frozenset
+    src_codemapper_core_graph_CodeGraph_get_callers -->|calls| builtins_set
+    src_codemapper_core_graph_CodeGraph_get_callers -->|calls| builtins_isinstance
+    src_codemapper_core_graph_CodeGraph_get_callers -->|calls| builtins_list_append
+    src_codemapper_core_graph_CodeGraph_get_callers -->|calls| builtins_frozenset
+    src_codemapper_core_graph_CodeGraph_has_edge[has_edge]
+    src_codemapper_core_graph_CodeGraph_has_edge -->|calls| builtins_isinstance
+    src_codemapper_core_graph_CodeGraph_get_all_edges[get_all_edges]
+    src_codemapper_core_graph_CodeGraph_get_all_edges -->|calls| builtins_isinstance
+    src_codemapper_core_graph_CodeGraph_get_all_edges -->|calls| builtins_list_append
+    src_codemapper_core_graph_CodeGraph_to_dict[to_dict]
+    src_codemapper_core_graph_CodeGraph_to_dict -->|calls| builtins_list_append
+    src_codemapper_core_graph_CodeGraph_to_dict -->|calls| src_codemapper_core_graph_CodeGraph_get_all_edges
+    src_codemapper_core_graph_CodeGraph_to_dict -->|calls| builtins_list_append
+    src_codemapper_core_graph_CodeGraph_to_dict -->|calls| builtins_hasattr
+    src_codemapper_core_graph_CodeGraph_to_dict -->|calls| builtins_str
+    src_codemapper_core_graph_GraphBuilder_add_edge[add_edge]
+    src_codemapper_core_graph_GraphBuilder_add_edge -->|calls| builtins_RuntimeError
+    src_codemapper_core_graph_GraphBuilder__get_or_add_node[_get_or_add_node]
+    src_codemapper_core_graph_GraphBuilder_add_edge -->|calls| src_codemapper_core_graph_GraphBuilder__get_or_add_node
+    src_codemapper_core_graph_GraphBuilder_add_edge -->|calls| src_codemapper_core_graph_GraphBuilder__get_or_add_node
+    builtins_dict_update[update]
+    src_codemapper_core_graph_GraphBuilder_add_edge -->|calls| builtins_dict_update
+    src_codemapper_core_graph_GraphBuilder_finalize[finalize]
+    src_codemapper_core_graph_CodeGraph[CodeGraph]
+    src_codemapper_core_graph_GraphBuilder_finalize -->|calls| src_codemapper_core_graph_CodeGraph
+    src_codemapper_rules_engine[engine]
+    src_codemapper_rules_engine -->|calls| codemapper_core_logger_get_logger
+    src_codemapper_rules_engine_RuleConfig[RuleConfig]
+    src_codemapper_rules_engine_RuleConfig -->|calls| dataclasses_dataclass
+    src_codemapper_rules_engine_RuleContext[RuleContext]
+    dataclasses_field[field]
+    src_codemapper_rules_engine_RuleContext -->|calls| dataclasses_field
+    src_codemapper_rules_engine_RuleContext -->|calls| dataclasses_dataclass
+    src_codemapper_rules_engine_RuleEngine_discover_rules[discover_rules]
+    src_codemapper_rules_engine_RuleEngine_discover_rules -->|calls| builtins_isinstance
+    src_codemapper_rules_engine_RuleEngine_discover_rules -->|calls| builtins_isinstance
+    src_codemapper_rules_engine_RuleEngine_discover_rules -->|calls| builtins_str
+    src_codemapper_rules_engine_RuleEngine_execute[execute]
+    src_codemapper_rules_engine_RuleEngine_execute -->|calls| builtins_str
+    src_codemapper_rules_engine_RuleEngine_execute -->|calls| builtins_isinstance
+    src_codemapper_rules_engine_RuleEngine__find_node_in_tree[_find_node_in_tree]
+    src_codemapper_rules_engine_RuleEngine_execute -->|calls| src_codemapper_rules_engine_RuleEngine__find_node_in_tree
+    src_codemapper_rules_engine_RuleEngine_execute -->|calls| builtins_isinstance
+    src_codemapper_rules_engine_RuleEngine_execute -->|calls| src_codemapper_rules_engine_RuleContext
+    src_codemapper_rules_engine_RuleEngine_execute -->|calls| src_codemapper_rules_engine_RuleConfig
+    src_codemapper_rules_engine_RuleEngine__is_rule_enabled[_is_rule_enabled]
+    src_codemapper_rules_engine_RuleEngine_execute -->|calls| src_codemapper_rules_engine_RuleEngine__is_rule_enabled
+    src_codemapper_rules_engine_RuleEngine_execute -->|calls| builtins_str
+    src_codemapper_rules_engine_RuleEngine_execute -->|calls| codemapper_core_models_RuleFailure
+    src_codemapper_rules_engine_RuleEngine_execute -->|calls| builtins_str
+    src_codemapper_rules_engine_RuleEngine__find_node_in_tree -->|calls| builtins_getattr
+    src_codemapper_rules_engine_RuleEngine__find_node_in_tree -->|calls| builtins_isinstance
+    src_codemapper_rules_engine_RuleEngine__find_node_in_tree -->|calls| builtins_isinstance
+    src_codemapper_rules_engine_RuleEngine__find_node_in_tree -->|calls| builtins_isinstance
+    src_codemapper_rules_external[external]
+    src_codemapper_rules_external -->|calls| codemapper_core_logger_get_logger
+    src_codemapper_rules_external_QualityToolRunner_run_pylint[run_pylint]
+    src_codemapper_rules_external_QualityToolRunner_run_pylint -->|calls| builtins_str
+    src_codemapper_rules_external_QualityToolRunner_run_pylint -->|calls| builtins_str
+    src_codemapper_rules_external_QualityToolRunner_run_pylint -->|calls| codemapper_core_models_Finding
+    src_codemapper_rules_external_QualityToolRunner__map_pylint_severity[_map_pylint_severity]
+    src_codemapper_rules_external_QualityToolRunner_run_pylint -->|calls| src_codemapper_rules_external_QualityToolRunner__map_pylint_severity
+    src_codemapper_rules_external_QualityToolRunner_run_pylint -->|calls| pathlib_Path
+    src_codemapper_rules_external_QualityToolRunner_run_mypy[run_mypy]
+    src_codemapper_rules_external_QualityToolRunner_run_mypy -->|calls| builtins_str
+    src_codemapper_rules_external_QualityToolRunner_run_mypy -->|calls| builtins_str
+    src_codemapper_rules_external_QualityToolRunner_run_mypy -->|calls| builtins_len
+    src_codemapper_rules_external_QualityToolRunner_run_mypy -->|calls| codemapper_core_models_Finding
+    src_codemapper_rules_external_QualityToolRunner_run_mypy -->|calls| pathlib_Path
+    src_codemapper_rules_external_QualityToolRunner_run_mypy -->|calls| builtins_int
+    src_codemapper_rules_external_QualityToolRunner_run_all[run_all]
+    src_codemapper_rules_external_QualityToolRunner_run_all -->|calls| src_codemapper_rules_external_QualityToolRunner_run_pylint
+    src_codemapper_rules_external_QualityToolRunner_run_all -->|calls| src_codemapper_rules_external_QualityToolRunner_run_mypy
+    src_codemapper_reporters_mermaid[mermaid]
+    src_codemapper_reporters_mermaid -->|calls| codemapper_core_logger_get_logger
+    src_codemapper_reporters_mermaid_MermaidGenerator__sanitize_id[_sanitize_id]
+    re_sub[sub]
+    src_codemapper_reporters_mermaid_MermaidGenerator__sanitize_id -->|calls| re_sub
+    src_codemapper_reporters_mermaid_MermaidGenerator_generate_class_diagram[generate_class_diagram]
+    src_codemapper_reporters_mermaid_MermaidGenerator_generate_class_diagram -->|calls| builtins_set
+    src_codemapper_reporters_mermaid_MermaidGenerator_generate_class_diagram -->|calls| src_codemapper_reporters_mermaid_MermaidGenerator__sanitize_id
+    src_codemapper_reporters_mermaid_MermaidGenerator_generate_class_diagram -->|calls| builtins_list_append
+    src_codemapper_reporters_mermaid_MermaidGenerator_generate_class_diagram -->|calls| builtins_list_append
+    src_codemapper_reporters_mermaid_MermaidGenerator_generate_class_diagram -->|calls| builtins_list_append
+    src_codemapper_reporters_mermaid_MermaidGenerator_generate_class_diagram -->|calls| src_codemapper_reporters_mermaid_MermaidGenerator__sanitize_id
+    src_codemapper_reporters_mermaid_MermaidGenerator_generate_class_diagram -->|calls| builtins_list_append
+    src_codemapper_reporters_mermaid_MermaidGenerator_generate_class_diagram -->|calls| builtins_len
+    src_codemapper_reporters_mermaid_MermaidGenerator_generate_class_diagram -->|calls| builtins_str_join
+    src_codemapper_reporters_mermaid_MermaidGenerator_generate_call_diagram[generate_call_diagram]
+    src_codemapper_reporters_mermaid_MermaidGenerator_generate_call_diagram -->|calls| builtins_list_append
+    src_codemapper_reporters_mermaid_MermaidGenerator_generate_call_diagram -->|calls| builtins_str_join
+    src_codemapper_reporters_mermaid_MermaidGenerator_generate_call_diagram -->|calls| builtins_set
+    src_codemapper_reporters_mermaid_MermaidGenerator_generate_call_diagram -->|calls| src_codemapper_reporters_mermaid_MermaidGenerator__sanitize_id
+    src_codemapper_reporters_mermaid_MermaidGenerator_generate_call_diagram -->|calls| src_codemapper_reporters_mermaid_MermaidGenerator__sanitize_id
+    src_codemapper_reporters_mermaid_MermaidGenerator_generate_call_diagram -->|calls| builtins_list_append
+    src_codemapper_reporters_mermaid_MermaidGenerator_generate_call_diagram -->|calls| builtins_list_append
+    src_codemapper_reporters_mermaid_MermaidGenerator_generate_call_diagram -->|calls| builtins_list_append
+    src_codemapper_reporters_mermaid_MermaidGenerator_generate_call_diagram -->|calls| builtins_str_join
+    src_codemapper_reporters_mermaid_MermaidGenerator_export_all[export_all]
+    src_codemapper_reporters_mermaid_MermaidGenerator_export_all -->|calls| src_codemapper_reporters_mermaid_MermaidGenerator_generate_class_diagram
+    src_codemapper_reporters_mermaid_MermaidGenerator_export_all -->|calls| src_codemapper_reporters_mermaid_MermaidGenerator_generate_call_diagram
+    src_codemapper_runtime_privacy_PrivacySanitizer_sanitize_args[sanitize_args]
+    src_codemapper_runtime_privacy_PrivacySanitizer_sanitize_args -->|calls| builtins_isinstance
+    src_codemapper_runtime_privacy_PrivacySanitizer_sanitize_args -->|calls| builtins_len
+    src_codemapper_runtime_privacy_PrivacySanitizer_sanitize_args -->|calls| builtins_len
+    src_codemapper_runtime_privacy_PrivacySanitizer__safe_repr[_safe_repr]
+    src_codemapper_runtime_privacy_PrivacySanitizer_sanitize_args -->|calls| src_codemapper_runtime_privacy_PrivacySanitizer__safe_repr
+    src_codemapper_runtime_privacy_PrivacySanitizer__safe_repr -->|calls| builtins_isinstance
+    builtins_type[type]
+    src_codemapper_runtime_privacy_PrivacySanitizer__safe_repr -->|calls| builtins_type
+    builtins_repr[repr]
+    src_codemapper_runtime_privacy_PrivacySanitizer__safe_repr -->|calls| builtins_repr
+    src_codemapper_runtime_privacy_PrivacySanitizer__safe_repr -->|calls| builtins_isinstance
+    src_codemapper_runtime_privacy_PrivacySanitizer__safe_repr -->|calls| builtins_len
+    src_codemapper_runtime_privacy_PrivacySanitizer__safe_repr -->|calls| builtins_isinstance
+    src_codemapper_runtime_privacy_PrivacySanitizer__safe_repr -->|calls| builtins_type
+    src_codemapper_runtime_privacy_PrivacySanitizer__safe_repr -->|calls| builtins_len
+    src_codemapper_runtime_privacy_PrivacySanitizer__safe_repr -->|calls| builtins_isinstance
+    src_codemapper_runtime_privacy_PrivacySanitizer__safe_repr -->|calls| builtins_list
+    src_codemapper_runtime_privacy_PrivacySanitizer__safe_repr -->|calls| builtins_type
+    src_codemapper_runtime_queue[queue]
+    src_codemapper_runtime_queue -->|calls| codemapper_core_logger_get_logger
+    src_codemapper_runtime_queue_EventQueue_push[push]
+    src_codemapper_runtime_queue_EventQueue_push -->|calls| builtins_len
+    src_codemapper_runtime_hook[hook]
+    src_codemapper_runtime_hook -->|calls| codemapper_core_logger_get_logger
+    codemapper_runtime_queue_EventQueue[EventQueue]
+    src_codemapper_runtime_hook -->|calls| codemapper_runtime_queue_EventQueue
+    typing_ParamSpec[ParamSpec]
+    src_codemapper_runtime_hook -->|calls| typing_ParamSpec
+    typing_TypeVar[TypeVar]
+    src_codemapper_runtime_hook -->|calls| typing_TypeVar
+    src_codemapper_runtime_hook__codemapper_trace_decorator_wrapper[wrapper]
+    src_codemapper_runtime_hook__codemapper_trace_decorator_wrapper -->|calls| builtins_getattr
+    src_codemapper_runtime_hook__codemapper_trace_decorator_wrapper -->|calls| builtins_type
+    src_codemapper_runtime_hook__codemapper_trace_decorator_wrapper -->|calls| builtins_str
+    src_codemapper_runtime_hook_InstrumentingTransformer_visit_FunctionDef[visit_FunctionDef]
+    src_codemapper_runtime_hook_InstrumentingTransformer__inject_trace[_inject_trace]
+    src_codemapper_runtime_hook_InstrumentingTransformer_visit_FunctionDef -->|calls| src_codemapper_runtime_hook_InstrumentingTransformer__inject_trace
+    src_codemapper_runtime_hook_InstrumentingTransformer_visit_AsyncFunctionDef[visit_AsyncFunctionDef]
+    src_codemapper_runtime_hook_InstrumentingTransformer_visit_AsyncFunctionDef -->|calls| src_codemapper_runtime_hook_InstrumentingTransformer__inject_trace
+    src_codemapper_runtime_hook_InstrumentingLoader_get_data[get_data]
+    src_codemapper_runtime_hook_InstrumentingLoader_get_data -->|calls| builtins_open
+    src_codemapper_runtime_hook_InstrumentingLoader_get_code[get_code]
+    src_codemapper_runtime_hook_InstrumentingLoader_get_filename[get_filename]
+    src_codemapper_runtime_hook_InstrumentingLoader_get_code -->|calls| src_codemapper_runtime_hook_InstrumentingLoader_get_filename
+    src_codemapper_runtime_hook_InstrumentingTransformer[InstrumentingTransformer]
+    src_codemapper_runtime_hook_InstrumentingLoader_get_code -->|calls| src_codemapper_runtime_hook_InstrumentingTransformer
+    builtins_compile[compile]
+    src_codemapper_runtime_hook_InstrumentingLoader_get_code -->|calls| builtins_compile
+    src_codemapper_runtime_hook_InstrumentingLoader_get_code -->|calls| src_codemapper_runtime_hook_InstrumentingLoader_get_filename
+    src_codemapper_runtime_hook_InstrumentingImportHook_find_spec[find_spec]
+    src_codemapper_runtime_hook_InstrumentingImportHook_find_spec -->|calls| builtins_hasattr
+    src_codemapper_runtime_hook_InstrumentingLoader[InstrumentingLoader]
+    src_codemapper_runtime_hook_InstrumentingImportHook_find_spec -->|calls| src_codemapper_runtime_hook_InstrumentingLoader
+    src_codemapper_runtime_hook_install_hook[install_hook]
+    src_codemapper_runtime_hook_InstrumentingImportHook[InstrumentingImportHook]
+    src_codemapper_runtime_hook_install_hook -->|calls| src_codemapper_runtime_hook_InstrumentingImportHook
+    src_codemapper_rules_builtin_cm001_missing_else_CM001MissingElseRule_check[check]
+    src_codemapper_rules_builtin_cm001_missing_else_CM001MissingElseRule_check -->|calls| builtins_set
+    src_codemapper_rules_builtin_cm001_missing_else_CM001MissingElseRule_check_IfVisitor_visit_If[visit_If]
+    builtins_id[id]
+    src_codemapper_rules_builtin_cm001_missing_else_CM001MissingElseRule_check_IfVisitor_visit_If -->|calls| builtins_id
+    src_codemapper_rules_builtin_cm001_missing_else_CM001MissingElseRule_check_IfVisitor_visit_If -->|calls| builtins_len
+    src_codemapper_rules_builtin_cm001_missing_else_CM001MissingElseRule_check_IfVisitor_visit_If -->|calls| builtins_isinstance
+    src_codemapper_rules_builtin_cm001_missing_else_CM001MissingElseRule_check_IfVisitor_visit_If -->|calls| builtins_id
+    src_codemapper_rules_builtin_cm001_missing_else_CM001MissingElseRule_check_IfVisitor_visit_If -->|calls| codemapper_core_models_Finding
+    src_codemapper_rules_builtin_cm001_missing_else_CM001MissingElseRule_check_IfVisitor[IfVisitor]
+    src_codemapper_rules_builtin_cm001_missing_else_CM001MissingElseRule_check -->|calls| src_codemapper_rules_builtin_cm001_missing_else_CM001MissingElseRule_check_IfVisitor
+    src_codemapper_rules_builtin_cm002_bare_except_CM002BareExceptRule_check_ExceptVisitor_visit_ExceptHandler[visit_ExceptHandler]
+    src_codemapper_rules_builtin_cm002_bare_except_CM002BareExceptRule_check_ExceptVisitor_visit_ExceptHandler -->|calls| codemapper_core_models_Finding
+    src_codemapper_rules_builtin_cm002_bare_except_CM002BareExceptRule_check_ExceptVisitor__is_exception_type[_is_exception_type]
+    src_codemapper_rules_builtin_cm002_bare_except_CM002BareExceptRule_check_ExceptVisitor_visit_ExceptHandler -->|calls| src_codemapper_rules_builtin_cm002_bare_except_CM002BareExceptRule_check_ExceptVisitor__is_exception_type
+    src_codemapper_rules_builtin_cm002_bare_except_CM002BareExceptRule_check_ExceptVisitor__is_swallowing[_is_swallowing]
+    src_codemapper_rules_builtin_cm002_bare_except_CM002BareExceptRule_check_ExceptVisitor_visit_ExceptHandler -->|calls| src_codemapper_rules_builtin_cm002_bare_except_CM002BareExceptRule_check_ExceptVisitor__is_swallowing
+    src_codemapper_rules_builtin_cm002_bare_except_CM002BareExceptRule_check_ExceptVisitor_visit_ExceptHandler -->|calls| codemapper_core_models_Finding
+    src_codemapper_rules_builtin_cm002_bare_except_CM002BareExceptRule_check_ExceptVisitor__is_exception_type -->|calls| builtins_isinstance
+    src_codemapper_rules_builtin_cm002_bare_except_CM002BareExceptRule_check_ExceptVisitor__is_swallowing -->|calls| builtins_len
+    src_codemapper_rules_builtin_cm002_bare_except_CM002BareExceptRule_check_ExceptVisitor__is_swallowing -->|calls| builtins_isinstance
+    src_codemapper_rules_builtin_cm002_bare_except_CM002BareExceptRule_check_ExceptVisitor__is_swallowing -->|calls| builtins_isinstance
+    src_codemapper_rules_builtin_cm002_bare_except_CM002BareExceptRule_check_ExceptVisitor__is_swallowing -->|calls| builtins_isinstance
+    src_codemapper_rules_builtin_cm002_bare_except_CM002BareExceptRule_check[check]
+    src_codemapper_rules_builtin_cm002_bare_except_CM002BareExceptRule_check_ExceptVisitor[ExceptVisitor]
+    src_codemapper_rules_builtin_cm002_bare_except_CM002BareExceptRule_check -->|calls| src_codemapper_rules_builtin_cm002_bare_except_CM002BareExceptRule_check_ExceptVisitor
+    gui_node_modules_katex_src_fonts_generate_fonts[generate_fonts]
+    gui_node_modules_katex_src_fonts_generate_fonts -->|calls| builtins_len
+    gui_node_modules_katex_src_fonts_generate_fonts -->|calls| builtins_print
+    gui_node_modules_katex_src_fonts_generate_fonts -->|calls| sys_exit
+    posixpath_splitext[splitext]
+    gui_node_modules_katex_src_fonts_generate_fonts -->|calls| posixpath_splitext
+    posixpath_basename[basename]
+    gui_node_modules_katex_src_fonts_generate_fonts -->|calls| posixpath_basename
+    gui_node_modules_katex_src_fonts_generate_fonts -->|calls| fontTools_ttLib_TTFont
+    gui_node_modules_katex_src_fonts_generate_fonts -->|calls| builtins_int
+    gui_node_modules_katex_src_fonts_generate_fonts -->|calls| builtins_max
+    gui_node_modules_katex_src_fonts_generate_fonts -->|calls| builtins_hasattr
+    gui_node_modules_katex_src_fonts_generate_fonts -->|calls| builtins_int
+    gui_node_modules_katex_src_fonts_generate_fonts -->|calls| builtins_min
+    gui_node_modules_katex_src_fonts_generate_fonts -->|calls| builtins_hasattr
+    posixpath_join[join]
+    gui_node_modules_katex_src_fonts_generate_fonts -->|calls| posixpath_join
+    gui_node_modules_katex_src_fonts_generate_fonts -->|calls| posixpath_join
+    src_codemapper_core_dfa_taint_TaintState[TaintState]
+    src_codemapper_core_dfa_taint_TaintState -->|calls| dataclasses_field
+    src_codemapper_core_dfa_taint_TaintState_union[union]
+    src_codemapper_core_dfa_taint_TaintState_union -->|calls| src_codemapper_core_dfa_taint_TaintState
+    src_codemapper_core_dfa_taint_TaintState___eq__[__eq__]
+    src_codemapper_core_dfa_taint_TaintState___eq__ -->|calls| builtins_isinstance
+    src_codemapper_core_dfa_taint_TaintState -->|calls| dataclasses_dataclass
+    src_codemapper_core_dfa_taint_TaintAnalyzer___init__[__init__]
+    src_codemapper_core_dfa_taint_TaintAnalyzer___init__ -->|calls| builtins_set
+    src_codemapper_core_dfa_taint_TaintAnalyzer_analyze[analyze]
+    src_codemapper_core_dfa_taint_TaintAnalyzer_analyze -->|calls| builtins_set
+    src_codemapper_core_dfa_taint_TaintAnalyzer__get_all_nodes[_get_all_nodes]
+    src_codemapper_core_dfa_taint_TaintAnalyzer_analyze -->|calls| src_codemapper_core_dfa_taint_TaintAnalyzer__get_all_nodes
+    src_codemapper_core_dfa_taint_TaintAnalyzer_analyze -->|calls| src_codemapper_core_dfa_taint_TaintState
+    src_codemapper_core_dfa_taint_TaintAnalyzer_analyze -->|calls| src_codemapper_core_dfa_taint_TaintState
+    src_codemapper_core_dfa_taint_TaintAnalyzer__compute_in_state[_compute_in_state]
+    src_codemapper_core_dfa_taint_TaintAnalyzer_analyze -->|calls| src_codemapper_core_dfa_taint_TaintAnalyzer__compute_in_state
+    src_codemapper_core_dfa_taint_TaintAnalyzer__transfer[_transfer]
+    src_codemapper_core_dfa_taint_TaintAnalyzer_analyze -->|calls| src_codemapper_core_dfa_taint_TaintAnalyzer__transfer
+    src_codemapper_core_dfa_taint_TaintAnalyzer__get_all_nodes -->|calls| builtins_set
+    builtins_list_pop[pop]
+    src_codemapper_core_dfa_taint_TaintAnalyzer__get_all_nodes -->|calls| builtins_list_pop
+    src_codemapper_core_dfa_taint_TaintAnalyzer__get_all_nodes -->|calls| builtins_list_append
+    src_codemapper_core_dfa_taint_TaintAnalyzer__get_all_nodes -->|calls| builtins_list_append
+    src_codemapper_core_dfa_taint_TaintAnalyzer__compute_in_state -->|calls| src_codemapper_core_dfa_taint_TaintState
+    src_codemapper_core_dfa_taint_TaintAnalyzer__compute_in_state -->|calls| builtins_set
+    src_codemapper_core_dfa_taint_TaintAnalyzer__compute_in_state -->|calls| builtins_set
+    src_codemapper_core_dfa_taint_TaintAnalyzer__get_sanitized_vars[_get_sanitized_vars]
+    src_codemapper_core_dfa_taint_TaintAnalyzer__compute_in_state -->|calls| src_codemapper_core_dfa_taint_TaintAnalyzer__get_sanitized_vars
+    src_codemapper_core_dfa_taint_TaintAnalyzer__get_inverse_sanitized_vars[_get_inverse_sanitized_vars]
+    src_codemapper_core_dfa_taint_TaintAnalyzer__compute_in_state -->|calls| src_codemapper_core_dfa_taint_TaintAnalyzer__get_inverse_sanitized_vars
+    src_codemapper_core_dfa_taint_TaintAnalyzer__compute_in_state -->|calls| src_codemapper_core_dfa_taint_TaintState
+    src_codemapper_core_dfa_taint_TaintAnalyzer__get_inverse_sanitized_vars -->|calls| builtins_set
+    src_codemapper_core_dfa_taint_TaintAnalyzer__get_inverse_sanitized_vars -->|calls| builtins_isinstance
+    src_codemapper_core_dfa_taint_TaintAnalyzer__get_inverse_sanitized_vars -->|calls| builtins_len
+    src_codemapper_core_dfa_taint_TaintAnalyzer__get_inverse_sanitized_vars -->|calls| builtins_isinstance
+    src_codemapper_core_dfa_taint_TaintAnalyzer__get_inverse_sanitized_vars -->|calls| builtins_isinstance
+    src_codemapper_core_dfa_taint_TaintAnalyzer__get_inverse_sanitized_vars -->|calls| builtins_isinstance
+    src_codemapper_core_dfa_taint_TaintAnalyzer__transfer -->|calls| builtins_set
+    src_codemapper_core_dfa_taint_TaintAnalyzer__transfer -->|calls| src_codemapper_core_dfa_taint_TaintState
+    src_codemapper_core_dfa_taint_TaintAnalyzer__transfer -->|calls| builtins_isinstance
+    src_codemapper_core_dfa_taint_TaintAnalyzer__transfer -->|calls| src_codemapper_core_dfa_taint_TaintAnalyzer__get_sanitized_vars
+    src_codemapper_core_dfa_taint_TaintAnalyzer__check_for_sinks[_check_for_sinks]
+    src_codemapper_core_dfa_taint_TaintAnalyzer__transfer -->|calls| src_codemapper_core_dfa_taint_TaintAnalyzer__check_for_sinks
+    src_codemapper_core_dfa_taint_TaintAnalyzer__transfer -->|calls| builtins_isinstance
+    src_codemapper_core_dfa_taint_TaintAnalyzer__get_assign_targets[_get_assign_targets]
+    src_codemapper_core_dfa_taint_TaintAnalyzer__transfer -->|calls| src_codemapper_core_dfa_taint_TaintAnalyzer__get_assign_targets
+    src_codemapper_core_dfa_taint_TaintAnalyzer__is_tainted_expression[_is_tainted_expression]
+    src_codemapper_core_dfa_taint_TaintAnalyzer__transfer -->|calls| src_codemapper_core_dfa_taint_TaintAnalyzer__is_tainted_expression
+    src_codemapper_core_dfa_taint_TaintAnalyzer__transfer -->|calls| src_codemapper_core_dfa_taint_TaintState
+    src_codemapper_core_dfa_taint_TaintAnalyzer__get_assign_targets -->|calls| builtins_isinstance
+    src_codemapper_core_dfa_taint_TaintAnalyzer__get_assign_targets -->|calls| builtins_list_append
+    src_codemapper_core_dfa_taint_TaintAnalyzer__is_tainted_expression -->|calls| builtins_isinstance
+    src_codemapper_core_dfa_taint_TaintAnalyzer__is_tainted_expression -->|calls| builtins_isinstance
+    src_codemapper_core_dfa_taint_TaintAnalyzer__is_tainted_expression -->|calls| builtins_isinstance
+    src_codemapper_core_dfa_taint_TaintAnalyzer__get_func_name[_get_func_name]
+    src_codemapper_core_dfa_taint_TaintAnalyzer__is_tainted_expression -->|calls| src_codemapper_core_dfa_taint_TaintAnalyzer__get_func_name
+    src_codemapper_core_dfa_taint_TaintAnalyzer__get_func_name -->|calls| builtins_isinstance
+    src_codemapper_core_dfa_taint_TaintAnalyzer__get_func_name -->|calls| builtins_isinstance
+    src_codemapper_core_dfa_taint_TaintAnalyzer__get_sanitized_vars -->|calls| builtins_set
+    src_codemapper_core_dfa_taint_TaintAnalyzer__get_sanitized_vars -->|calls| builtins_isinstance
+    src_codemapper_core_dfa_taint_TaintAnalyzer__get_sanitized_vars -->|calls| builtins_len
+    src_codemapper_core_dfa_taint_TaintAnalyzer__get_sanitized_vars -->|calls| builtins_isinstance
+    src_codemapper_core_dfa_taint_TaintAnalyzer__get_sanitized_vars -->|calls| builtins_isinstance
+    src_codemapper_core_dfa_taint_TaintAnalyzer__get_sanitized_vars -->|calls| builtins_isinstance
+    src_codemapper_core_dfa_taint_TaintAnalyzer__get_sanitized_vars -->|calls| builtins_isinstance
+    src_codemapper_core_dfa_taint_TaintAnalyzer__check_for_sinks -->|calls| ast_walk
+    src_codemapper_core_dfa_taint_TaintAnalyzer__check_for_sinks -->|calls| builtins_isinstance
+    src_codemapper_core_dfa_taint_TaintAnalyzer__check_for_sinks -->|calls| builtins_isinstance
+    src_codemapper_core_dfa_taint_TaintAnalyzer__check_for_sinks -->|calls| builtins_id
+    builtins_set_add[add]
+    src_codemapper_core_dfa_taint_TaintAnalyzer__check_for_sinks -->|calls| builtins_set_add
+    src_codemapper_core_dfa_taint_TaintAnalyzer__check_for_sinks -->|calls| builtins_isinstance
+    src_codemapper_core_dfa_taint_TaintAnalyzer__check_for_sinks -->|calls| builtins_isinstance
+    src_codemapper_core_dfa_taint_TaintAnalyzer__check_for_sinks -->|calls| builtins_id
+    src_codemapper_core_dfa_taint_TaintAnalyzer__check_for_sinks -->|calls| builtins_set_add
+    src_codemapper_core_dfa_cfg_CFGNode[CFGNode]
+    src_codemapper_core_dfa_cfg_CFGNode -->|calls| dataclasses_field
+    src_codemapper_core_dfa_cfg_CFGNode -->|calls| dataclasses_field
+    src_codemapper_core_dfa_cfg_CFGNode___hash__[__hash__]
+    builtins_hash[hash]
+    src_codemapper_core_dfa_cfg_CFGNode___hash__ -->|calls| builtins_hash
+    src_codemapper_core_dfa_cfg_CFGNode___eq__[__eq__]
+    src_codemapper_core_dfa_cfg_CFGNode___eq__ -->|calls| builtins_isinstance
+    src_codemapper_core_dfa_cfg_CFGNode_add_successor[add_successor]
+    src_codemapper_core_dfa_cfg_CFGEdge[CFGEdge]
+    src_codemapper_core_dfa_cfg_CFGNode_add_successor -->|calls| src_codemapper_core_dfa_cfg_CFGEdge
+    src_codemapper_core_dfa_cfg_CFGNode_add_successor -->|calls| builtins_list_append
+    src_codemapper_core_dfa_cfg_CFGBuilder__new_node[_new_node]
+    src_codemapper_core_dfa_cfg_CFGBuilder__new_node -->|calls| src_codemapper_core_dfa_cfg_CFGNode
+    src_codemapper_core_dfa_cfg_CFGBuilder_build_for_function[build_for_function]
+    src_codemapper_core_dfa_cfg_CFGBuilder_build_for_function -->|calls| src_codemapper_core_dfa_cfg_CFGBuilder__new_node
+    src_codemapper_core_dfa_cfg_CFGBuilder_build_for_function -->|calls| src_codemapper_core_dfa_cfg_CFGBuilder__new_node
+    src_codemapper_core_dfa_cfg_CFGBuilder__build_sequence[_build_sequence]
+    src_codemapper_core_dfa_cfg_CFGBuilder_build_for_function -->|calls| src_codemapper_core_dfa_cfg_CFGBuilder__build_sequence
+    src_codemapper_core_dfa_cfg_CFGBuilder_build_for_function -->|calls| src_codemapper_core_dfa_cfg_CFGNode_add_successor
+    src_codemapper_core_dfa_cfg_CFGBuilder__build_stmt[_build_stmt]
+    src_codemapper_core_dfa_cfg_CFGBuilder__build_sequence -->|calls| src_codemapper_core_dfa_cfg_CFGBuilder__build_stmt
+    src_codemapper_core_dfa_cfg_CFGBuilder__build_stmt -->|calls| builtins_isinstance
+    src_codemapper_core_dfa_cfg_CFGBuilder__build_if[_build_if]
+    src_codemapper_core_dfa_cfg_CFGBuilder__build_stmt -->|calls| src_codemapper_core_dfa_cfg_CFGBuilder__build_if
+    src_codemapper_core_dfa_cfg_CFGBuilder__build_stmt -->|calls| builtins_isinstance
+    src_codemapper_core_dfa_cfg_CFGBuilder__build_loop[_build_loop]
+    src_codemapper_core_dfa_cfg_CFGBuilder__build_stmt -->|calls| src_codemapper_core_dfa_cfg_CFGBuilder__build_loop
+    src_codemapper_core_dfa_cfg_CFGBuilder__build_stmt -->|calls| builtins_isinstance
+    src_codemapper_core_dfa_cfg_CFGBuilder__build_stmt -->|calls| src_codemapper_core_dfa_cfg_CFGBuilder__new_node
+    src_codemapper_core_dfa_cfg_CFGBuilder__build_stmt -->|calls| builtins_type
+    src_codemapper_core_dfa_cfg_CFGBuilder__build_stmt -->|calls| src_codemapper_core_dfa_cfg_CFGNode_add_successor
+    src_codemapper_core_dfa_cfg_CFGBuilder__build_stmt -->|calls| src_codemapper_core_dfa_cfg_CFGBuilder__new_node
+    src_codemapper_core_dfa_cfg_CFGBuilder__build_stmt -->|calls| builtins_type
+    src_codemapper_core_dfa_cfg_CFGBuilder__build_if -->|calls| src_codemapper_core_dfa_cfg_CFGBuilder__new_node
+    ast_unparse[unparse]
+    src_codemapper_core_dfa_cfg_CFGBuilder__build_if -->|calls| ast_unparse
+    src_codemapper_core_dfa_cfg_CFGBuilder__build_if -->|calls| src_codemapper_core_dfa_cfg_CFGBuilder__new_node
+    src_codemapper_core_dfa_cfg_CFGBuilder__build_if -->|calls| src_codemapper_core_dfa_cfg_CFGNode_add_successor
+    src_codemapper_core_dfa_cfg_CFGBuilder__build_if -->|calls| src_codemapper_core_dfa_cfg_CFGBuilder__build_sequence
+    src_codemapper_core_dfa_cfg_CFGBuilder__build_if -->|calls| src_codemapper_core_dfa_cfg_CFGBuilder__new_node
+    src_codemapper_core_dfa_cfg_CFGBuilder__build_if -->|calls| src_codemapper_core_dfa_cfg_CFGNode_add_successor
+    src_codemapper_core_dfa_cfg_CFGBuilder__build_if -->|calls| src_codemapper_core_dfa_cfg_CFGBuilder__build_sequence
+    src_codemapper_core_dfa_cfg_CFGBuilder__build_if -->|calls| builtins_list
+    src_codemapper_core_dfa_cfg_CFGBuilder__build_if -->|calls| builtins_set
+    src_codemapper_core_dfa_cfg_CFGBuilder__build_if -->|calls| builtins_set
+    src_codemapper_core_dfa_cfg_CFGBuilder__build_loop -->|calls| builtins_isinstance
+    src_codemapper_core_dfa_cfg_CFGBuilder__build_loop -->|calls| ast_unparse
+    src_codemapper_core_dfa_cfg_CFGBuilder__build_loop -->|calls| ast_unparse
+    src_codemapper_core_dfa_cfg_CFGBuilder__build_loop -->|calls| src_codemapper_core_dfa_cfg_CFGBuilder__new_node
+    src_codemapper_core_dfa_cfg_CFGBuilder__build_loop -->|calls| src_codemapper_core_dfa_cfg_CFGBuilder__build_sequence
+    src_codemapper_core_dfa_cfg_CFGBuilder__build_loop -->|calls| src_codemapper_core_dfa_cfg_CFGNode_add_successor
+    src_codemapper_core_models_Parameter[Parameter]
+    src_codemapper_core_models_Parameter -->|calls| dataclasses_dataclass
+    src_codemapper_core_models_Symbol[Symbol]
+    src_codemapper_core_models_Symbol -->|calls| dataclasses_field
+    src_codemapper_core_models_Symbol -->|calls| dataclasses_field
+    src_codemapper_core_models_Symbol -->|calls| dataclasses_field
+    src_codemapper_core_models_Symbol_to_dict[to_dict]
+    src_codemapper_core_models_Symbol_to_dict -->|calls| dataclasses_asdict
+    src_codemapper_core_models_Symbol_to_dict -->|calls| builtins_str
+    src_codemapper_core_models_Symbol_to_dict -->|calls| codemapper_core_utils_serialize_ast_node
+    src_codemapper_core_models_Symbol_from_dict[from_dict]
+    src_codemapper_core_models_SymbolType[SymbolType]
+    src_codemapper_core_models_Symbol_from_dict -->|calls| src_codemapper_core_models_SymbolType
+    src_codemapper_core_models_Symbol_from_dict -->|calls| pathlib_Path
+    src_codemapper_core_models_Symbol_from_dict -->|calls| builtins_tuple
+    src_codemapper_core_models_Symbol_from_dict -->|calls| builtins_isinstance
+    src_codemapper_core_models_Symbol_from_dict -->|calls| src_codemapper_core_models_Parameter
+    src_codemapper_core_models_Symbol_from_dict -->|calls| codemapper_core_utils_deserialize_ast_node
+    src_codemapper_core_models_Finding_to_dict[to_dict]
+    src_codemapper_core_models_Finding_to_dict -->|calls| dataclasses_asdict
+    src_codemapper_core_models_Finding_to_dict -->|calls| builtins_str
+    src_codemapper_core_models_Finding[Finding]
+    src_codemapper_core_models_Finding -->|calls| dataclasses_dataclass
+    src_codemapper_core_models_RawEdge[RawEdge]
+    src_codemapper_core_models_RawEdge -->|calls| dataclasses_field
+    src_codemapper_core_models_RawEdge_to_dict[to_dict]
+    src_codemapper_core_models_RawEdge_to_dict -->|calls| dataclasses_asdict
+    src_codemapper_core_models_RawEdge_to_dict -->|calls| codemapper_core_utils_serialize_ast_node
+    src_codemapper_core_models_RawEdge_from_dict[from_dict]
+    src_codemapper_core_models_EdgeType[EdgeType]
+    src_codemapper_core_models_RawEdge_from_dict -->|calls| src_codemapper_core_models_EdgeType
+    src_codemapper_core_models_RawEdge_from_dict -->|calls| codemapper_core_utils_deserialize_ast_node
+    src_codemapper_core_models_ParseError_to_dict[to_dict]
+    src_codemapper_core_models_ParseError_to_dict -->|calls| dataclasses_asdict
+    src_codemapper_core_models_ParseError_to_dict -->|calls| builtins_str
+    src_codemapper_core_models_ParseError[ParseError]
+    src_codemapper_core_models_ParseError -->|calls| dataclasses_dataclass
+    src_codemapper_core_models_ParseResult[ParseResult]
+    src_codemapper_core_models_ParseResult -->|calls| dataclasses_field
+    src_codemapper_core_models_ParseResult_populate_json[populate_json]
+    src_codemapper_core_models_ParseResult_populate_json -->|calls| json_dumps
+    src_codemapper_core_models_ParseResult_populate_json -->|calls| json_dumps
+    src_codemapper_core_models_ParseResult_from_json[from_json]
+    json_loads[loads]
+    src_codemapper_core_models_ParseResult_from_json -->|calls| json_loads
+    src_codemapper_core_models_ParseResult_from_json -->|calls| json_loads
+    src_codemapper_core_models_ParseResult_from_json -->|calls| builtins_tuple
+    src_codemapper_core_models_ParseResult_from_json -->|calls| src_codemapper_core_models_Symbol_from_dict
+    src_codemapper_core_models_ParseResult_from_json -->|calls| builtins_tuple
+    src_codemapper_core_models_ParseResult_from_json -->|calls| src_codemapper_core_models_RawEdge_from_dict
+    src_codemapper_core_models_RuleFailure_to_dict[to_dict]
+    src_codemapper_core_models_RuleFailure_to_dict -->|calls| dataclasses_asdict
+    src_codemapper_core_models_RuleFailure[RuleFailure]
+    src_codemapper_core_models_RuleFailure -->|calls| dataclasses_dataclass
+    src_codemapper_core_models_LLMFailure_to_dict[to_dict]
+    src_codemapper_core_models_LLMFailure_to_dict -->|calls| dataclasses_asdict
+    src_codemapper_core_models_LLMFailure[LLMFailure]
+    src_codemapper_core_models_LLMFailure -->|calls| dataclasses_dataclass
+    src_codemapper_core_models_AnalysisReport_is_complete[is_complete]
+    src_codemapper_core_models_AnalysisReport_is_complete -->|calls| builtins_len
+    src_codemapper_core_models_AnalysisReport_summary_warning[summary_warning]
+    src_codemapper_core_models_AnalysisReport_summary_warning -->|calls| builtins_list_append
+    src_codemapper_core_models_AnalysisReport_summary_warning -->|calls| builtins_len
+    src_codemapper_core_models_AnalysisReport_summary_warning -->|calls| builtins_list_append
+    src_codemapper_core_models_AnalysisReport_summary_warning -->|calls| builtins_str_join
+    src_codemapper_core_models_AnalysisReport_to_dict[to_dict]
+    builtins_dict_items[items]
+    src_codemapper_core_models_AnalysisReport_to_dict -->|calls| builtins_dict_items
+    src_codemapper_core_models_AnalysisReport_to_dict -->|calls| builtins_hasattr
+    src_codemapper_core_models_AnalysisReport_to_dict -->|calls| src_codemapper_core_models_AnalysisReport_summary_warning
+    src_codemapper_core_models_AnalysisReport_to_json -->|calls| json_dumps
+    src_codemapper_core_models_AnalysisReport_to_json -->|calls| src_codemapper_core_models_AnalysisReport_to_dict
+    src_codemapper_rules_builtin_cm003_unguarded_none_CM003UnguardedNoneRule_check[check]
+    src_codemapper_rules_builtin_cm003_unguarded_none_CM003UnguardedNoneRule__can_return_none[_can_return_none]
+    src_codemapper_rules_builtin_cm003_unguarded_none_CM003UnguardedNoneRule_check -->|calls| src_codemapper_rules_builtin_cm003_unguarded_none_CM003UnguardedNoneRule__can_return_none
+    src_codemapper_rules_builtin_cm003_unguarded_none_CM003UnguardedNoneRule_check -->|calls| builtins_list_append
+    src_codemapper_rules_builtin_cm003_unguarded_none_CM003UnguardedNoneRule_check -->|calls| codemapper_core_models_Finding
+    src_codemapper_rules_builtin_cm003_unguarded_none_CM003UnguardedNoneRule_check -->|calls| builtins_isinstance
+    codemapper_core_dfa_cfg_CFGBuilder[CFGBuilder]
+    src_codemapper_rules_builtin_cm003_unguarded_none_CM003UnguardedNoneRule_check -->|calls| codemapper_core_dfa_cfg_CFGBuilder
+    codemapper_core_dfa_taint_TaintAnalyzer[TaintAnalyzer]
+    src_codemapper_rules_builtin_cm003_unguarded_none_CM003UnguardedNoneRule_check -->|calls| codemapper_core_dfa_taint_TaintAnalyzer
+    src_codemapper_rules_builtin_cm003_unguarded_none_CM003UnguardedNoneRule_check -->|calls| builtins_set
+    src_codemapper_rules_builtin_cm003_unguarded_none_CM003UnguardedNoneRule_check -->|calls| builtins_list_append
+    src_codemapper_rules_builtin_cm003_unguarded_none_CM003UnguardedNoneRule_check -->|calls| codemapper_core_models_Finding
+    src_codemapper_rules_builtin_cm003_unguarded_none_CM003UnguardedNoneRule__can_return_none -->|calls| ast_walk
+    src_codemapper_rules_builtin_cm003_unguarded_none_CM003UnguardedNoneRule__can_return_none -->|calls| builtins_isinstance
+    src_codemapper_rules_builtin_cm003_unguarded_none_CM003UnguardedNoneRule__can_return_none -->|calls| builtins_isinstance
+    src_codemapper_rules_builtin_cm003_unguarded_none_CM003UnguardedNoneRule__can_return_none -->|calls| ast_walk
+    src_codemapper_rules_builtin_cm003_unguarded_none_CM003UnguardedNoneRule__can_return_none -->|calls| builtins_isinstance
+    src_codemapper_rules_builtin_cm003_unguarded_none_CM003UnguardedNoneRule__can_return_none -->|calls| builtins_any
+    src_codemapper_rules_builtin_cm003_unguarded_none_CM003UnguardedNoneRule__can_return_none -->|calls| builtins_isinstance
+    src_codemapper_rules_builtin_cm003_unguarded_none_CM003UnguardedNoneRule__can_return_none -->|calls| ast_walk

@@ -424,6 +424,22 @@ body {
   color: var(--neon-blue);
 }
 
+.symbol-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  padding: 2px 6px;
+  border-radius: 4px;
+  transition: all 0.2s;
+}
+
+.symbol-link:hover {
+  background: var(--glass);
+  color: white;
+  text-decoration: underline;
+}
+
 .fix-btn {
   background: rgba(57, 255, 20, 0.1);
   color: var(--neon-green);
@@ -437,4 +453,113 @@ body {
 .fix-btn:hover {
   background: var(--neon-green);
   color: black;
+}
+
+/* Explorer View */
+.explorer-view {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.file-node {
+  padding: 0;
+}
+
+.file-header {
+  padding: 12px 20px;
+  background: rgba(255,255,255,0.03);
+  border-bottom: 1px solid var(--glass-border);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border-radius: 12px 12px 0 0;
+}
+
+.file-path {
+  font-family: 'Fira Code', monospace;
+  font-size: 0.85rem;
+  color: var(--text-main);
+  flex: 1;
+}
+
+.symbol-list {
+  padding: 10px 20px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.symbol-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--glass);
+  padding: 4px 10px;
+  border-radius: 6px;
+  font-size: 0.8rem;
+}
+
+.symbol-type {
+  width: 18px;
+  height: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 4px;
+  font-size: 0.65rem;
+  font-weight: 800;
+  color: white;
+}
+
+.type-function { background: #10b981; }
+.type-method { background: #3b82f6; }
+.type-class { background: #8b5cf6; }
+.type-module { background: #64748b; }
+
+.line-num {
+  color: var(--text-muted);
+  font-size: 0.7rem;
+}
+
+/* Settings View */
+.settings-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 30px;
+  margin: 30px 0;
+}
+
+.setting-item {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.setting-item label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.setting-item select, 
+.setting-item input {
+  background: var(--sidebar-bg);
+  border: 1px solid var(--glass-border);
+  color: var(--text-main);
+  padding: 10px;
+  border-radius: 8px;
+  outline: none;
+}
+
+.setting-item select:focus, 
+.setting-item input:focus {
+  border-color: var(--accent);
+}
+
+.settings-footer {
+  border-top: 1px solid var(--glass-border);
+  padding-top: 20px;
+  display: flex;
+  justify-content: flex-end;
 }

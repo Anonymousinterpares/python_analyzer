@@ -28,18 +28,17 @@ class MermaidGenerator:
         for qname, symbol in self.report.symbols.items():
             if symbol.symbol_type == SymbolType.CLASS:
                 node_id = self._sanitize_id(qname)
-                lines.append(f"    class {node_id} {{{{ ")
+                lines.append(f"    class {node_id} {{")
                 
                 # Add methods associated with this class
                 for child_qname, child_sym in self.report.symbols.items():
                     if child_sym.symbol_type == SymbolType.METHOD and child_qname.startswith(qname + "."):
-                        method_sig = f"{child_sym.name}()"
-                        if child_sym.return_type:
-                            method_sig += f" {child_sym.return_type}"
-                        lines.append(f"        +{method_sig}")
+                        # Mermaid members should not have parentheses or spaces in some versions
+                        # and must be preceded by a visibility marker.
+                        clean_name = child_sym.name.replace("(", "").replace(")", "")
+                        lines.append(f"        +{clean_name}")
                         
-                lines.append("    }}")
-                lines.append(f"    click {node_id} href \"#{qname}\" \"Go to {symbol.name}\"")
+                lines.append("    }")
                 known_classes.add(qname)
 
                 # Inheritance mapping

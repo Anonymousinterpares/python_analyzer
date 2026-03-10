@@ -72,6 +72,25 @@ class CodeGraph:
                 result.append((src, dst, data["type"]))
         return result
 
+    def to_dict(self) -> dict[str, Any]:
+        """Serializes the graph for UI visualization (Cytoscape format)."""
+        nodes = []
+        for node_id in self._node_map:
+            nodes.append({"id": node_id, "label": node_id.split(".")[-1]})
+            
+        edges = []
+        for src, dst, etype in self.get_all_edges():
+            edges.append({
+                "source": src,
+                "target": dst,
+                "type": etype.value if hasattr(etype, "value") else str(etype)
+            })
+            
+        return {
+            "nodes": nodes,
+            "edges": edges
+        }
+
 class GraphBuilder:
     """Phase 2 — mutable DURING construction, then finalized into CodeGraph."""
     def __init__(self) -> None:

@@ -227,6 +227,7 @@ class AnalysisReport:
             "llm_failures": [f.to_dict() for f in self.llm_failures],
             "analysis_coverage": self.analysis_coverage,
             "resolution_rate": self.resolution_rate,
+            "graph": self.graph.to_dict() if self.graph and hasattr(self.graph, "to_dict") else None,
             "is_complete": self.is_complete,
             "summary_warning": self.summary_warning()
         }
